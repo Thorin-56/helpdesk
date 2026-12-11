@@ -9,6 +9,7 @@ public interface CategorieDAO {
     Categorie find(int id);
 
     List<Categorie> findall();
+    Categorie findByLibelle(String libelle);
 
     boolean add(Categorie categorie);
 

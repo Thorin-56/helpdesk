@@ -87,6 +87,31 @@ public class HistoriqueDAOImpl implements HistoriqueDAO {
     }
 
     @Override
+    public List<Historique> findByTicket(int id) {
+        PreparedStatement pst;
+        try {
+            pst = connection.prepareStatement("SELECT * FROM historique JOIN " +
+                    "helpdesk.ticket on ticket.id_ticket = historique.id_ticket JOIN " +
+                    "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur join " +
+                    "helpdesk.utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien join " +
+                    "helpdesk.categorie on categorie.id_categorie = ticket.id_categorie join " +
+                    "helpdesk.utilisateur on utilisateur.id_utilisateur = historique.id_auteur WHERE historique.id_ticket = ?");
+            pst.setInt(1, id);
+            ResultSet rs = pst.executeQuery();
+            List<Historique> historiques = new ArrayList<>();
+            while (rs.next()) {
+                Historique h = HistoriqueDAOImpl.fromResultSet(rs);
+                historiques.add(h);
+            }
+            pst.close();
+            return historiques;
+
+        } catch (SQLException error) {
+            throw new RuntimeException(error);
+        }
+    }
+
+    @Override
     public boolean add(Historique historique) {
         PreparedStatement pst;
         try {
