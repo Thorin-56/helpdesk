@@ -1,6 +1,7 @@
 package dao;
 
 import model.Historique;
+import model.StatutTicket;
 import util.ConnectionFactory;
 
 import java.sql.*;
@@ -17,8 +18,8 @@ public class HistoriqueDAOImpl implements HistoriqueDAO {
     static public Historique fromResultSet(ResultSet rs, String table_name) throws SQLException {
         return new Historique(
                 rs.getInt(table_name + ".id_historique"),
-                rs.getString(table_name + ".ancien_status"),
-                rs.getString(table_name + ".nouveau_statut"),
+                rs.getString("historique.ancien_statut") == null ? null : StatutTicket.valueOf(rs.getString("historique.ancien_statut")),
+                rs.getString("historique.nouveau_statut") == null ? null : StatutTicket.valueOf(rs.getString("historique.nouveau_statut")),
                 rs.getTimestamp(table_name + ".date_action").toLocalDateTime(),
                 UtilisateurDAOImpl.fromResultSet(rs),
                 TicketDAOImpl.fromResultSet(rs)
@@ -28,8 +29,8 @@ public class HistoriqueDAOImpl implements HistoriqueDAO {
     static public Historique fromResultSet(ResultSet rs) throws SQLException {
         return new Historique(
                 rs.getInt("historique.id_historique"),
-                rs.getString("historique.ancien_statut"),
-                rs.getString("historique.nouveau_statut"),
+                rs.getString("historique.ancien_statut") == null ? null : StatutTicket.valueOf(rs.getString("historique.ancien_statut")),
+                rs.getString("historique.nouveau_statut") == null ? null : StatutTicket.valueOf(rs.getString("historique.nouveau_statut")),
                 rs.getTimestamp("historique.date_action").toLocalDateTime(),
                 UtilisateurDAOImpl.fromResultSet(rs),
                 TicketDAOImpl.fromResultSet(rs)
@@ -92,8 +93,8 @@ public class HistoriqueDAOImpl implements HistoriqueDAO {
             pst = connection.prepareStatement("INSERT INTO historique (id_ticket, id_auteur, ancien_statut, nouveau_statut, date_action) VALUES (?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
             pst.setInt(1, historique.getTicket().getId());
             pst.setInt(2, historique.getAuteur().getId());
-            pst.setString(3, historique.getAncien_statut());
-            pst.setString(4, historique.getNouveau_statut());
+            pst.setString(3, historique.getAncien_statut() == null ? null : historique.getAncien_statut().toString());
+            pst.setString(4, historique.getNouveau_statut() == null ? null : historique.getNouveau_statut().toString());
             pst.setTimestamp(5, Timestamp.valueOf(historique.getDate_action()));
             int row = pst.executeUpdate();
             ResultSet generatedKeys = pst.getGeneratedKeys();
@@ -114,8 +115,8 @@ public class HistoriqueDAOImpl implements HistoriqueDAO {
             pst = connection.prepareStatement("UPDATE historique SET id_ticket=?, id_auteur=?, ancien_statut=?, nouveau_statut=?, date_action=? WHERE id_historique=?");
             pst.setInt(1, historique.getTicket().getId());
             pst.setInt(2, historique.getAuteur().getId());
-            pst.setString(3, historique.getAncien_statut());
-            pst.setString(4, historique.getNouveau_statut());
+            pst.setString(3, historique.getAncien_statut().toString());
+            pst.setString(4, historique.getNouveau_statut().toString());
             pst.setTimestamp(5, Timestamp.valueOf(historique.getDate_action()));
             pst.setInt(6, historique.getId());
             int row = pst.executeUpdate();

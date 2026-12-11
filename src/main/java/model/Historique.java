@@ -6,11 +6,20 @@ public class Historique {
     private int id;
     private Utilisateur auteur;
     private Ticket ticket;
-    private String ancien_statut;
-    private String nouveau_statut;
+    private StatutTicket ancien_statut;
+    private StatutTicket nouveau_statut;
     private LocalDateTime date_action ;
 
-    public Historique(int id, String ancien_statut, String nouveau_statut, LocalDateTime date_action, Utilisateur auteur, Ticket ticket) {
+    public Historique(int id, StatutTicket ancien_statut, StatutTicket nouveau_statut, LocalDateTime date_action, Utilisateur auteur, Ticket ticket) {
+        this.id = id;
+        this.ancien_statut = ancien_statut;
+        this.nouveau_statut = nouveau_statut;
+        this.date_action = date_action;
+        this.auteur = auteur;
+        this.ticket = ticket;
+    }
+
+    public Historique(StatutTicket ancien_statut, StatutTicket nouveau_statut, LocalDateTime date_action, Utilisateur auteur, Ticket ticket) {
         this.id = id;
         this.ancien_statut = ancien_statut;
         this.nouveau_statut = nouveau_statut;
@@ -27,19 +36,19 @@ public class Historique {
         this.id = id;
     }
 
-    public String getAncien_statut() {
+    public StatutTicket getAncien_statut() {
         return ancien_statut;
     }
 
-    public void setAncien_statut(String ancien_statut) {
+    public void setAncien_statut(StatutTicket ancien_statut) {
         this.ancien_statut = ancien_statut;
     }
 
-    public String getNouveau_statut() {
+    public StatutTicket getNouveau_statut() {
         return nouveau_statut;
     }
 
-    public void setNouveau_statut(String nouveau_statut) {
+    public void setNouveau_statut(StatutTicket nouveau_statut) {
         this.nouveau_statut = nouveau_statut;
     }
 
