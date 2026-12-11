@@ -2,12 +2,13 @@ package model;
 
 public class Utilisateur {
     private int id;
+    private String prenom;
     private String nom;
     private String email;
-    private String role;
+    private Role role;
     private int actif;
 
-    public Utilisateur(int id, String nom, String email, String role, int actif) {
+    public Utilisateur(int id, String nom, String email, Role role, int actif) {
         this.id = id;
         this.nom = nom;
         this.email = email;
@@ -39,11 +40,11 @@ public class Utilisateur {
         this.email = email;
     }
 
-    public String getRole() {
+    public Role getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(Role role) {
         this.role = role;
     }
 
