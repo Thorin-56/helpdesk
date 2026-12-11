@@ -8,8 +8,9 @@ public class Utilisateur {
     private Role role;
     private int actif;
 
-    public Utilisateur(int id, String nom, String email, Role role, int actif) {
+    public Utilisateur(int id, String prenom, String nom, String email, Role role, int actif) {
         this.id = id;
+        this.prenom = prenom;
         this.nom = nom;
         this.email = email;
         this.role = role;
@@ -54,6 +55,14 @@ public class Utilisateur {
 
     public void setActif(int actif) {
         this.actif = actif;
+    }
+
+    public String getPrenom() {
+        return prenom;
+    }
+
+    public void setPrenom(String prenom) {
+        this.prenom = prenom;
     }
 
     @Override
