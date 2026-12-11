@@ -2,11 +2,11 @@ package model;
 
 public class Categorie {
     private int id;
-    private String lebelle;
+    private String libelle;
 
-    public Categorie(int id, String lebelle) {
+    public Categorie(int id, String libelle) {
         this.id = id;
-        this.lebelle = lebelle;
+        this.libelle = libelle;
     }
 
     public int getId() {
@@ -17,19 +17,19 @@ public class Categorie {
         this.id = id;
     }
 
-    public String getLebelle() {
-        return lebelle;
+    public String getLibelle() {
+        return libelle;
     }
 
-    public void setLebelle(String lebelle) {
-        this.lebelle = lebelle;
+    public void setLibelle(String libelle) {
+        this.libelle = libelle;
     }
 
     @Override
     public String toString() {
         return "Categorie{" +
                 "id=" + id +
-                ", lebelle='" + lebelle + '\'' +
+                ", libelle='" + libelle + '\'' +
                 '}';
     }
 }

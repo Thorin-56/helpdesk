@@ -1,18 +1,16 @@
 package dao;
 
 import model.Categorie;
-import model.Utilisateur;
 import util.ConnectionFactory;
 
 import java.sql.*;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 public class CategorieDAOImpl implements CategorieDAO {
     private final Connection connection;
 
-    public CategorieDAOImpl(Connection connection) throws SQLException {
+    public CategorieDAOImpl() throws SQLException {
         this.connection = ConnectionFactory.getInstance();
     }
 
@@ -66,7 +64,7 @@ public class CategorieDAOImpl implements CategorieDAO {
         PreparedStatement pst;
         try {
             pst = connection.prepareStatement("INSERT INTO categorie (libelle) VALUES (?)", Statement.RETURN_GENERATED_KEYS);
-            pst.setString(1, categorie.getLebelle());
+            pst.setString(1, categorie.getLibelle());
             int row = pst.executeUpdate();
             ResultSet generatedKeys = pst.getGeneratedKeys();
             generatedKeys.next();
@@ -84,7 +82,7 @@ public class CategorieDAOImpl implements CategorieDAO {
         PreparedStatement pst;
         try {
             pst = connection.prepareStatement("UPDATE categorie SET libelle=? WHERE id_categorie=?");
-            pst.setString(1, categorie.getLebelle());
+            pst.setString(1, categorie.getLibelle());
             pst.setInt(2, categorie.getId());
             int row = pst.executeUpdate();
             pst.close();

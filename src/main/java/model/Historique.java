@@ -1,19 +1,17 @@
 package model;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class Historique {
-    private int id_historique;
-    private int id_ticket;
+    private int id;
+    private Utilisateur auteur;
+    private Ticket ticket;
     private String ancien_statut;
     private String nouveau_statut;
-    private LocalDate date_action ;
-    private Utilisateur auteur;
-    private Utilisateur ticket;
+    private LocalDateTime date_action ;
 
-    public Historique(int id_historique, int id_ticket, String ancien_statut, String nouveau_statut, LocalDate date_action, Utilisateur auteur, Utilisateur ticket) {
-        this.id_historique = id_historique;
-        this.id_ticket = id_ticket;
+    public Historique(int id, String ancien_statut, String nouveau_statut, LocalDateTime date_action, Utilisateur auteur, Ticket ticket) {
+        this.id = id;
         this.ancien_statut = ancien_statut;
         this.nouveau_statut = nouveau_statut;
         this.date_action = date_action;
@@ -21,20 +19,12 @@ public class Historique {
         this.ticket = ticket;
     }
 
-    public int getId_historique() {
-        return id_historique;
+    public int getId() {
+        return id;
     }
 
-    public void setId_historique(int id_historique) {
-        this.id_historique = id_historique;
-    }
-
-    public int getId_ticket() {
-        return id_ticket;
-    }
-
-    public void setId_ticket(int id_ticket) {
-        this.id_ticket = id_ticket;
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getAncien_statut() {
@@ -53,11 +43,11 @@ public class Historique {
         this.nouveau_statut = nouveau_statut;
     }
 
-    public LocalDate getDate_action() {
+    public LocalDateTime getDate_action() {
         return date_action;
     }
 
-    public void setDate_action(LocalDate date_action) {
+    public void setDate_action(LocalDateTime date_action) {
         this.date_action = date_action;
     }
 
@@ -69,19 +59,18 @@ public class Historique {
         this.auteur = auteur;
     }
 
-    public Utilisateur getTicket() {
+    public Ticket getTicket() {
         return ticket;
     }
 
-    public void setTicket(Utilisateur ticket) {
+    public void setTicket(Ticket ticket) {
         this.ticket = ticket;
     }
 
     @Override
     public String toString() {
         return "Historique{" +
-                "id_historique=" + id_historique +
-                ", id_ticket=" + id_ticket +
+                "id_historique=" + id +
                 ", ancien_statut='" + ancien_statut + '\'' +
                 ", nouveau_statut='" + nouveau_statut + '\'' +
                 ", date_action=" + date_action +
