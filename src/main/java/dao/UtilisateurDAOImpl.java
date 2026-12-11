@@ -1,5 +1,6 @@
 package dao;
 
+import model.Role;
 import model.Utilisateur;
 import util.ConnectionFactory;
 
@@ -10,17 +11,18 @@ import java.util.List;
 public class UtilisateurDAOImpl implements UtilisateurDAO {
     private final Connection connection;
 
-    public UtilisateurDAOImpl(Connection connection) throws SQLException {
+    public UtilisateurDAOImpl() throws SQLException {
         this.connection = ConnectionFactory.getInstance();
     }
 
     static public Utilisateur fromResultSet(ResultSet rs, String table_name) throws SQLException {
         return new Utilisateur(
-                rs.getInt( table_name + ".id_utilisateur"),
-                rs.getString( table_name + ".nom"),
-                rs.getString( table_name + ".email"),
-                rs.getString( table_name + ".role"),
-                rs.getInt( table_name + ".actif")
+                rs.getInt(table_name + ".id_utilisateur"),
+                rs.getString(table_name + ".nom"),
+                rs.getString(table_name + ".prenom"),
+                rs.getString(table_name + ".email"),
+                Role.valueOf(rs.getString(table_name + ".role")),
+                rs.getInt(table_name + ".actif")
         );
     }
 
@@ -28,8 +30,9 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
         return new Utilisateur(
                 rs.getInt("utilisateur.id_utilisateur"),
                 rs.getString("utilisateur.nom"),
+                rs.getString("utilisateur.prenom"),
                 rs.getString("utilisateur.email"),
-                rs.getString("utilisateur.role"),
+                Role.valueOf(rs.getString("utilisateur.role")),
                 rs.getInt("utilisateur.actif")
         );
     }
@@ -78,9 +81,9 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
         try {
             pst = connection.prepareStatement("INSERT INTO utilisateur (nom, prenom, email, role, actif) VALUES (?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
             pst.setString(1, utilisateur.getNom());
-            pst.setString(2, utilisateur.getNom());
+            pst.setString(2, utilisateur.getPrenom());
             pst.setString(3, utilisateur.getEmail());
-            pst.setString(4, utilisateur.getRole());
+            pst.setString(4, utilisateur.getRole().toString());
             pst.setInt(5, utilisateur.getActif());
             int row = pst.executeUpdate();
             ResultSet generatedKeys = pst.getGeneratedKeys();
@@ -102,7 +105,7 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
             pst.setString(1, utilisateur.getNom());
             pst.setString(2, utilisateur.getNom());
             pst.setString(3, utilisateur.getEmail());
-            pst.setString(4, utilisateur.getRole());
+            pst.setString(4, utilisateur.getRole().toString());
             pst.setInt(5, utilisateur.getActif());
             pst.setInt(6, utilisateur.getId());
             int row = pst.executeUpdate();

@@ -7,8 +7,8 @@ public class Ticket {
     private int id;
     private String titre;
     private String description;
-    private String priorite;
-    private int status;
+    private Priorite priorite;
+    private StatutTicket status;
     private LocalDateTime date_creation;
     private LocalDateTime date_resolutuon;
     private String solution;
@@ -17,14 +17,14 @@ public class Ticket {
     private Utilisateur demandeur;
     private Categorie categorie;
 
-    public Ticket(int id, String titre, String description, String priorite, int status, LocalDateTime date_creation, LocalDateTime date_resolutuon, String solution, Utilisateur technicien, Utilisateur demandeur, Categorie categorie) {
+    public Ticket(int id, String titre, String description, Priorite priorite, StatutTicket status, LocalDateTime date_creation, LocalDateTime date_resolution, String solution, Utilisateur technicien, Utilisateur demandeur, Categorie categorie) {
         this.id = id;
         this.titre = titre;
         this.description = description;
         this.priorite = priorite;
         this.status = status;
         this.date_creation = date_creation;
-        this.date_resolutuon = date_resolutuon;
+        this.date_resolutuon = date_resolution;
         this.solution = solution;
         this.technicien = technicien;
         this.demandeur = demandeur;
@@ -55,19 +55,19 @@ public class Ticket {
         this.description = description;
     }
 
-    public String getPriorite() {
+    public Priorite getPriorite() {
         return priorite;
     }
 
-    public void setPriorite(String priorite) {
+    public void setPriorite(Priorite priorite) {
         this.priorite = priorite;
     }
 
-    public int getStatus() {
+    public StatutTicket getStatus() {
         return status;
     }
 
-    public void setStatus(int status) {
+    public void setStatus(StatutTicket status) {
         this.status = status;
     }
 
