@@ -1,20 +1,27 @@
 package controller;
 
-import dao.UtilisateurDao;
-import dao.UtilisateurDaoImpl;
+import dao.UtilisateurDAO;
+import dao.UtilisateurDAOImpl;
 import model.Utilisateur;
 import view.ConsoleView;
+
 import java.sql.SQLException;
+import java.util.Scanner;
 
 public class ConnexionController {
-    private ConsoleView vue = new ConsoleView();
-    private UtilisateurDao utilisateurDao = new UtilisateurDAOImpl();
+    private Scanner scan = new Scanner(System.in);
+    private ConsoleView view = new ConsoleView(scan);
+    private UtilisateurDAO utilisateurDao = new UtilisateurDAOImpl();
+
+    public ConnexionController() throws SQLException {
+    }
 
     public void lancer(){
         Utilisateur utilisateur =null;
 
         while(utilisateur == null){
-            String email=
+            String email= view.connexion();
+            utilisateur = utilisateurDao.findByEmail(email);
         }
     }
 

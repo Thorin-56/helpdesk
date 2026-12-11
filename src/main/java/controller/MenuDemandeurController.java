@@ -5,11 +5,9 @@ import java.util.Scanner;
 
 public class MenuDemandeurController {
     private Scanner scan;
-    private Saisie Saisie;
 
-    public MenuDemandeurController(Scanner scan, Saisie saisie) {
+    public MenuDemandeurController(Scanner scan) {
         this.scan = scan;
-        Saisie = saisie;
     }
 
     public void ajouterDemandeur() throws SQLException{
