@@ -80,6 +80,52 @@ public class TicketDAOImpl implements TicketDAO {
     }
 
     @Override
+    public List<Ticket> findByStatus(StatutTicket statut) {
+        PreparedStatement pst;
+        try {
+            pst = connection.prepareStatement("SELECT * FROM ticket JOIN " +
+                    "helpdesk.categorie on categorie.id_categorie = ticket.id_categorie join " +
+                    "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur join " +
+                    "helpdesk.utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien WHERE statut like ?");
+            pst.setString(1, statut.toString());
+            ResultSet rs = pst.executeQuery();
+            List<Ticket> tickets = new ArrayList<>();
+            while (rs.next()) {
+                Ticket u = TicketDAOImpl.fromResultSet(rs);
+                tickets.add(u);
+            }
+            pst.close();
+            return tickets;
+
+        } catch (SQLException error) {
+            throw new RuntimeException(error);
+        }
+    }
+
+    @Override
+    public List<Ticket> findByDemandeur(int id) {
+        PreparedStatement pst;
+        try {
+            pst = connection.prepareStatement("SELECT * FROM ticket JOIN " +
+                    "helpdesk.categorie on categorie.id_categorie = ticket.id_categorie join " +
+                    "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur join " +
+                    "helpdesk.utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien WHERE demandeur.id_utilisateur = ?");
+            pst.setInt(1, id);
+            ResultSet rs = pst.executeQuery();
+            List<Ticket> tickets = new ArrayList<>();
+            while (rs.next()) {
+                Ticket u = TicketDAOImpl.fromResultSet(rs);
+                tickets.add(u);
+            }
+            pst.close();
+            return tickets;
+
+        } catch (SQLException error) {
+            throw new RuntimeException(error);
+        }
+    }
+
+    @Override
     public boolean add(Ticket ticket) {
         PreparedStatement pst;
         try {

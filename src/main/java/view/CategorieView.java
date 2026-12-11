@@ -23,4 +23,9 @@ public class CategorieView {
         System.out.print("Nom de la catégorie (enter pour annuler): ");
         return scan.nextLine();
     }
+
+    public String removeCategories() {
+        System.out.print("Nom de la catégorie a supprimer (enter pour annuler): ");
+        return scan.nextLine();
+    }
 }

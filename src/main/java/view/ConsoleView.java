@@ -10,7 +10,7 @@ public class ConsoleView {
     }
 
     public String questionRetourneString(String s) {
-        System.out.println(s);
+        System.out.print(s);
         String reponse = this.scan.nextLine();
         return reponse;
     }
