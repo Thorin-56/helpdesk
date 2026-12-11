@@ -54,4 +54,15 @@ public class Utilisateur {
     public void setActif(int actif) {
         this.actif = actif;
     }
+
+    @Override
+    public String toString() {
+        return "Utilisateur{" +
+                "id=" + id +
+                ", nom='" + nom + '\'' +
+                ", email='" + email + '\'' +
+                ", role='" + role + '\'' +
+                ", actif=" + actif +
+                '}';
+    }
 }
