@@ -6,10 +6,10 @@ import java.util.List;
 import java.util.Scanner;
 
 public class CategorieView {
-    private final Scanner scan;
+    private ConsoleView consoleView;
 
-    public CategorieView(Scanner scan) {
-        this.scan = scan;
+    public CategorieView(ConsoleView consoleView) {
+        this.consoleView = consoleView;
     }
 
     public void displayCategories(List<Categorie> categories) {
@@ -20,12 +20,10 @@ public class CategorieView {
     }
 
     public String addCategories() {
-        System.out.print("Nom de la catégorie (enter pour annuler): ");
-        return scan.nextLine();
+        return consoleView.questionRetourneString("Nom de la catégorie (enter pour annuler): ");
     }
 
     public String removeCategories() {
-        System.out.print("Nom de la catégorie a supprimer (enter pour annuler): ");
-        return scan.nextLine();
+        return consoleView.questionRetourneString("Nom de la catégorie a supprimer (enter pour annuler): ");
     }
 }

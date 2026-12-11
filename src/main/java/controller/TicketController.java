@@ -43,14 +43,54 @@ public class TicketController {
         ticketView.displayTicketDetails(ticket, historique);
     }
 
+    public void closeTicket() {
+        Ticket ticket = ticketDAO.find(consoleView.questionRetourneEntier("Id du ticket : "));
+        if (ticket.getStatus() == StatutTicket.RESOLU){
+            ticket.setStatus(StatutTicket.FERME);
+            ticketDAO.update(ticket);
+        }
+    }
+
+    public void cancelTicket() {
+        Ticket ticket = ticketDAO.find(consoleView.questionRetourneEntier("Id du ticket : "));
+        if (ticket.getStatus() == StatutTicket.NOUVEAU){
+            ticket.setStatus(StatutTicket.ANNULE);
+            ticketDAO.update(ticket);
+        }
+    }
+
+    public void takeTicket(Utilisateur utilisateur) {
+        Ticket ticket = ticketDAO.find(consoleView.questionRetourneEntier("Id du ticket : "));
+        if (ticket.getStatus() == StatutTicket.NOUVEAU){
+            ticket.setTechnicien(utilisateur);
+            ticket.setStatus(StatutTicket.EN_COURS);
+            ticketDAO.update(ticket);
+        }
+    }
+
+    public void resoudreTicket() {
+        Ticket ticket = ticketDAO.find(consoleView.questionRetourneEntier("Id du ticket : "));
+        String solution = consoleView.questionRetourneString("Solution : ");
+
+        if (ticket.getStatus() == StatutTicket.EN_COURS){
+            ticket.setStatus(StatutTicket.RESOLU);
+            ticket.setSolution(solution);
+            ticketDAO.update(ticket);
+        }
+    }
+
     public void createTicket(Utilisateur utilisateur) {
         String[] values = ticketView.addTicket();
         String titre = values[0];
         String description = values[1];
-        String priorite = values[2];
-        String categorie = values[3];
+        String categorie = values[2];
+        String priorite = values[3];
 
-        if (titre.isEmpty() || !Arrays.stream(Priorite.values()).anyMatch((t) -> t.name().equals(priorite)) || categorieDAO.findByLibelle(categorie) != null) {
+        if (titre.isEmpty() || !Arrays.stream(Priorite.values()).anyMatch((t) -> t.name().equals(priorite)) || categorieDAO.findByLibelle(categorie) == null) {
+            System.out.println("erreur");
+            System.out.println(titre.isEmpty());
+            System.out.println(!Arrays.stream(Priorite.values()).anyMatch((t) -> t.name().equals(priorite)));
+            System.out.println(categorieDAO.findByLibelle(categorie) == null);
             return;
         }
 

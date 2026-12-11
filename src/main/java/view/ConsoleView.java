@@ -18,6 +18,7 @@ public class ConsoleView {
     public int questionRetourneEntier(String s) {
         System.out.print(s);
         int reponse = this.scan.nextInt();
+        scan.nextLine();
         return reponse;
     }
 

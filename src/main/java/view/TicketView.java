@@ -33,13 +33,13 @@ public class TicketView {
                 "Ticket[%s] : %s \n" +
                 "Description : \n" +
                 "%s \n" +
-                "Demandeur : % | Technicien : %s \n" +
+                "Demandeur : %s | Technicien : %s \n" +
                 "Catégorie : %s | Status : %s \n" +
                 "Solution : \n" +
-                "%s \n", ticket.getId(), ticket.getTitre(), ticket.getDescription(), ticket.getDemandeur().getEmail(), ticket.getTechnicien().getEmail(), ticket.getCategorie(), ticket.getStatus(), ticket.getSolution());
+                "%s \n", ticket.getId(), ticket.getTitre(), ticket.getDescription(), ticket.getDemandeur().getEmail(), ticket.getTechnicien() == null ? "/" : ticket.getTechnicien().getEmail(), ticket.getCategorie(), ticket.getStatus(), ticket.getSolution());
         System.out.println("Historique : ");
         for (Historique historique : historiques){
-            System.out.printf("%s => %s  [%s]", historique.getAncien_statut(), historique.getNouveau_statut(), historique.getDate_action());
+            System.out.printf("%s => %s  [%s]\n", historique.getAncien_statut(), historique.getNouveau_statut(), historique.getDate_action());
         }
     }
 }

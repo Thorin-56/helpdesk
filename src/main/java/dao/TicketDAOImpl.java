@@ -40,7 +40,7 @@ public class TicketDAOImpl implements TicketDAO {
             pst = connection.prepareStatement(
                     "SELECT * FROM ticket JOIN " +
                             "helpdesk.categorie on categorie.id_categorie = ticket.id_categorie join " +
-                            "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur join " +
+                            "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur left join " +
                             "helpdesk.utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien WHERE ticket.id_ticket = ?");
             pst.setInt(1, id);
             ResultSet rs = pst.executeQuery();
@@ -62,7 +62,7 @@ public class TicketDAOImpl implements TicketDAO {
         try {
             pst = connection.prepareStatement("SELECT * FROM ticket JOIN " +
                     "helpdesk.categorie on categorie.id_categorie = ticket.id_categorie join " +
-                    "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur join " +
+                    "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur left join " +
                     "helpdesk.utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien");
 
             ResultSet rs = pst.executeQuery();
@@ -129,17 +129,14 @@ public class TicketDAOImpl implements TicketDAO {
     public boolean add(Ticket ticket) {
         PreparedStatement pst;
         try {
-            pst = connection.prepareStatement("INSERT INTO ticket (titre, description, priorite, statut, id_demandeur, id_technicien, id_categorie, date_creation, date_resolution, solution) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
+            pst = connection.prepareStatement("INSERT INTO ticket (titre, description, priorite, statut, id_demandeur, id_categorie, date_creation) VALUES (?, ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
             pst.setString(1, ticket.getTitre());
             pst.setString(2, ticket.getDescription());
             pst.setString(3, ticket.getPriorite().toString());
             pst.setString(4, ticket.getStatus().toString());
             pst.setInt(5, ticket.getDemandeur().getId());
-            pst.setInt(6, ticket.getTechnicien().getId());
-            pst.setInt(7, ticket.getCategorie().getId());
-            pst.setTimestamp(8, Timestamp.valueOf(ticket.getDate_creation()));
-            pst.setTimestamp(9, Timestamp.valueOf(ticket.getDate_resolutuon()));
-            pst.setString(10, ticket.getSolution());
+            pst.setInt(6, ticket.getCategorie().getId());
+            pst.setTimestamp(7, Timestamp.valueOf(ticket.getDate_creation()));
 
             int row = pst.executeUpdate();
             ResultSet generatedKeys = pst.getGeneratedKeys();
@@ -166,8 +163,13 @@ public class TicketDAOImpl implements TicketDAO {
             pst.setInt(6, ticket.getTechnicien().getId());
             pst.setInt(7, ticket.getCategorie().getId());
             pst.setTimestamp(8, Timestamp.valueOf(ticket.getDate_creation()));
-            pst.setTimestamp(9, Timestamp.valueOf(ticket.getDate_resolutuon()));
+            if  (ticket.getDate_resolutuon() != null) {
+                pst.setTimestamp(9, Timestamp.valueOf(ticket.getDate_resolutuon()));
+            } else {
+                pst.setObject(9, null);
+            };
             pst.setString(10, ticket.getSolution());
+            pst.setInt(11, ticket.getId());
             int row = pst.executeUpdate();
             pst.close();
             return row > 0;

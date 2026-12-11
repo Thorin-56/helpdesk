@@ -3,21 +3,21 @@ package view;
 import java.util.Scanner;
 
 public class MenuTechnicienView {
-    private Scanner scan;
+    private ConsoleView consoleView;
 
-    public MenuTechnicienView(Scanner scan) {
-        this.scan = scan;
+
+    public MenuTechnicienView(ConsoleView consoleView) {
+        this.consoleView = consoleView;
     }
-    public int afficherTableau() {
-        System.out.println("1.Lister les tickets");
-        System.out.println("2.Afficher le détail d'un ticket");
-        System.out.println("3.Afficher le détail d'un ticket");
+    public int menu() {
+        System.out.println("1. Lister les tickets");
+        System.out.println("2. Afficher le détail d'un ticket");
+        System.out.println("3. Prendre en charge un ticket");
         System.out.println("4. Résoudre un ticket ");
-        System.out.print("5. Catégories");
-        System.out.print("6. Tableau de bord");
-        System.out.print("7. Quitter");
-        int res = this.scan.nextInt();
-        this.scan.nextLine();
+        System.out.println("5. Catégories");
+        System.out.println("6. Tableau de bord");
+        System.out.println("0. Quitter");
+        int res = consoleView.questionRetourneEntier("Choix : ");
         return res;
     }
 }

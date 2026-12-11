@@ -17,7 +17,7 @@ public class MenuDemandeurView {
         System.out.println("4. Fermer un ticket");
         System.out.println("5. Confirmer la résolution d'un ticket");
         System.out.println("6. Tableau de bord");
-        System.out.println("0. Tableau de bord");
+        System.out.println("0. Quitter");
         return consoleView.questionRetourneEntier("Votre choix : ");
     }
 }

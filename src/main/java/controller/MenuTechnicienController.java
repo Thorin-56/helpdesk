@@ -1,37 +1,47 @@
 package controller;
 
-
-import jdk.jshell.execution.Util;
-import model.Ticket;
 import model.Utilisateur;
 import view.ConsoleView;
+import view.MenuDemandeurView;
+import view.MenuTechnicienView;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
+import java.sql.SQLException;
+
 
 public class MenuTechnicienController {
-        private List<Utilisateur> ticket;
-        private Scanner scan;
-        private Saisie saisie;
-    public void listerTickets() {
-        this.ticket = new ArrayList<>();
-        this.scan = new Scanner(System.in);
-        this.saisie = new Saisie(scan);
+    private ConsoleView consoleView = new ConsoleView();
+    private MenuTechnicienView menuTechnicienView = new MenuTechnicienView(consoleView);
+    private TicketController ticketController = new TicketController();
+    private CategorieController categorieController = new CategorieController();
+
+    public MenuTechnicienController() throws SQLException {
     }
 
-    public void afficherDetailsTickets() {
-        Ticket ticket = null;
+    public void menu(Utilisateur utilisateur) {
+        boolean exit = false;
+        while (!exit) {
 
-        String ticket = saisie.questionRetourneString("Quel est le nom du ticket : ")
+            int choix = menuTechnicienView.menu();
+            switch (choix) {
+                case 1:
+                    ticketController.listAllTickets();
+                    break;
+                case 2:
+                    ticketController.displayTicketDetail();
+                    break;
+                case 3:
+                    ticketController.takeTicket(utilisateur);
+                    break;
+                case 4:
+                    ticketController.resoudreTicket();
+                    break;
+                case 5:
+                    categorieController.affAll();
+                    break;
+                case 0:
+                    exit = true;
+            }
+
+        }
     }
-
-    public void prendreChargeTickets() {
-
-    }
-
-    public void resoudreTickets() {
-
-    }
-
 }

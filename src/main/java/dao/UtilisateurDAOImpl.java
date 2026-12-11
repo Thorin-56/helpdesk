@@ -16,14 +16,18 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     }
 
     static public Utilisateur fromResultSet(ResultSet rs, String table_name) throws SQLException {
-        return new Utilisateur(
-                rs.getInt(table_name + ".id_utilisateur"),
-                rs.getString(table_name + ".nom"),
-                rs.getString(table_name + ".prenom"),
-                rs.getString(table_name + ".email"),
-                Role.valueOf(rs.getString(table_name + ".role")),
-                rs.getInt(table_name + ".actif")
-        );
+        try {
+            return new Utilisateur(
+                    rs.getInt(table_name + ".id_utilisateur"),
+                    rs.getString(table_name + ".nom"),
+                    rs.getString(table_name + ".prenom"),
+                    rs.getString(table_name + ".email"),
+                    Role.valueOf(rs.getString(table_name + ".role")),
+                    rs.getInt(table_name + ".actif")
+            );
+        } catch (NullPointerException r){
+            return null;
+        }
     }
 
     static public Utilisateur fromResultSet(ResultSet rs) throws SQLException {
