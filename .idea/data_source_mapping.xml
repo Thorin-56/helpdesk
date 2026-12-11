@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/src/main/java/dao/CategorieDAOImpl.java" value="975e0c0d-3b68-43ed-9a01-4bd339283509" />
+    <file url="file://$PROJECT_DIR$/src/main/java/dao/TicketDAOImpl.java" value="975e0c0d-3b68-43ed-9a01-4bd339283509" />
+    <file url="file://$PROJECT_DIR$/src/main/java/dao/UtilisateurDAOImpl.java" value="975e0c0d-3b68-43ed-9a01-4bd339283509" />
+  </component>
+</project>

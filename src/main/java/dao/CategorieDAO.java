@@ -6,9 +6,9 @@ import model.Utilisateur;
 import java.util.List;
 
 public interface CategorieDAO {
-    Utilisateur find(int id);
+    Categorie find(int id);
 
-    List<Utilisateur> findall();
+    List<Categorie> findall();
 
     boolean add(Categorie categorie);
 
