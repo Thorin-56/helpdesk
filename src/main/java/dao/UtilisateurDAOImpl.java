@@ -57,6 +57,25 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     }
 
     @Override
+    public Utilisateur findByEmail(String email) {
+        PreparedStatement pst;
+        try {
+            pst = connection.prepareStatement("SELECT * FROM utilisateur WHERE utilisateur.email = ?");
+            pst.setString(1,email);
+            ResultSet rs = pst.executeQuery();
+            if (!rs.next()) {
+                return null;
+            }
+            Utilisateur u = UtilisateurDAOImpl.fromResultSet(rs);
+            pst.close();
+            return u;
+
+        } catch (SQLException error) {
+            throw new RuntimeException(error);
+        }
+    }
+
+    @Override
     public List<Utilisateur> findall() {
         PreparedStatement pst;
         try {
