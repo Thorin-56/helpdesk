@@ -60,6 +60,26 @@ public class CategorieDAOImpl implements CategorieDAO {
     }
 
     @Override
+    public Categorie findByLibelle(String libelle) {
+        PreparedStatement pst;
+        try {
+            pst = connection.prepareStatement("SELECT * FROM categorie WHERE libelle like ?");
+            pst.setString(1, libelle);
+            ResultSet rs = pst.executeQuery();
+            List<Categorie> categories = new ArrayList<>();
+            if (!rs.next()) {
+                return null;
+            }
+            Categorie c = CategorieDAOImpl.fromResultSet(rs);
+            pst.close();
+            return c;
+
+        } catch (SQLException error) {
+            throw new RuntimeException(error);
+        }
+    }
+
+    @Override
     public boolean add(Categorie categorie) {
         PreparedStatement pst;
         try {

@@ -22,9 +22,9 @@ public class TicketView {
     }
 
     public void displayTickets(List<Ticket> tickets) {
-        System.out.println("Catégories existantes : \n");
+        System.out.println("Tickets existantes : \n");
         for (Ticket ticket : tickets) {
-            System.out.printf("Ticket[%s] : %s", ticket.getId(), ticket.getTitre());
+            System.out.printf("Ticket[%s] : %s\n", ticket.getId(), ticket.getTitre());
         }
     }
 
