@@ -24,7 +24,7 @@ public class TicketDAOImpl implements TicketDAO {
                 rs.getString("ticket.description"),
                 Priorite.valueOf(rs.getString("ticket.priorite")),
                 StatutTicket.valueOf(rs.getString("ticket.statut")),
-                rs.getTimestamp("ticket.date_creation") != null ? rs.getTimestamp("ticket.date_creation").toLocalDateTime(): null,
+                rs.getTimestamp("ticket.date_creation") != null ? rs.getTimestamp("ticket.date_creation").toLocalDateTime() : null,
                 rs.getTimestamp("ticket.date_resolution") != null ? rs.getTimestamp("ticket.date_resolution").toLocalDateTime() : null,
                 rs.getString("ticket.solution"),
                 UtilisateurDAOImpl.fromResultSet(rs, "technicien"),
@@ -40,7 +40,7 @@ public class TicketDAOImpl implements TicketDAO {
             pst = connection.prepareStatement(
                     "SELECT * FROM ticket JOIN " +
                             "helpdesk.categorie on categorie.id_categorie = ticket.id_categorie join " +
-                            "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur left join " +
+                            "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur LEFT join " +
                             "helpdesk.utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien WHERE ticket.id_ticket = ?");
             pst.setInt(1, id);
             ResultSet rs = pst.executeQuery();
@@ -62,7 +62,7 @@ public class TicketDAOImpl implements TicketDAO {
         try {
             pst = connection.prepareStatement("SELECT * FROM ticket JOIN " +
                     "helpdesk.categorie on categorie.id_categorie = ticket.id_categorie join " +
-                    "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur left join " +
+                    "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur LEFT join " +
                     "helpdesk.utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien");
 
             ResultSet rs = pst.executeQuery();
@@ -83,9 +83,9 @@ public class TicketDAOImpl implements TicketDAO {
     public List<Ticket> findByStatus(StatutTicket statut) {
         PreparedStatement pst;
         try {
-            pst = connection.prepareStatement("SELECT * FROM ticket JOIN " +
-                    "helpdesk.categorie on categorie.id_categorie = ticket.id_categorie join " +
-                    "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur join " +
+            pst = connection.prepareStatement("SELECT * FROM ticket LEFT JOIN " +
+                    "helpdesk.categorie on categorie.id_categorie = ticket.id_categorie LEFT join " +
+                    "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur LEFT join " +
                     "helpdesk.utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien WHERE statut like ?");
             pst.setString(1, statut.toString());
             ResultSet rs = pst.executeQuery();
@@ -106,9 +106,9 @@ public class TicketDAOImpl implements TicketDAO {
     public List<Ticket> findByDemandeur(int id) {
         PreparedStatement pst;
         try {
-            pst = connection.prepareStatement("SELECT * FROM ticket JOIN " +
-                    "helpdesk.categorie on categorie.id_categorie = ticket.id_categorie join " +
-                    "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur join " +
+            pst = connection.prepareStatement("SELECT * FROM ticket LEFT JOIN " +
+                    "helpdesk.categorie on categorie.id_categorie = ticket.id_categorie LEFT JOIN " +
+                    "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur LEFT JOIN " +
                     "helpdesk.utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien WHERE demandeur.id_utilisateur = ?");
             pst.setInt(1, id);
             ResultSet rs = pst.executeQuery();
@@ -160,15 +160,20 @@ public class TicketDAOImpl implements TicketDAO {
             pst.setString(3, ticket.getPriorite().toString());
             pst.setString(4, ticket.getStatus().toString());
             pst.setInt(5, ticket.getDemandeur().getId());
-            pst.setInt(6, ticket.getTechnicien().getId());
+            if (ticket.getTechnicien() != null) {
+                pst.setInt(6, ticket.getTechnicien().getId());
+            } else {
+                pst.setNull(6, Types.INTEGER);
+            }
             pst.setInt(7, ticket.getCategorie().getId());
             pst.setTimestamp(8, Timestamp.valueOf(ticket.getDate_creation()));
-            if  (ticket.getDate_resolutuon() != null) {
+            if (ticket.getDate_resolutuon() != null) {
                 pst.setTimestamp(9, Timestamp.valueOf(ticket.getDate_resolutuon()));
             } else {
-                pst.setObject(9, null);
-            };
+                pst.setNull(9, Types.TIMESTAMP);
+            }
             pst.setString(10, ticket.getSolution());
+
             pst.setInt(11, ticket.getId());
             int row = pst.executeUpdate();
             pst.close();

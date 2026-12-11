@@ -1,15 +1,17 @@
 package view;
 
 import model.Categorie;
+import util.ConsoleFactory;
 
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Scanner;
 
 public class CategorieView {
-    private ConsoleView consoleView;
+    private final ConsoleView consoleView;
 
-    public CategorieView(ConsoleView consoleView) {
-        this.consoleView = consoleView;
+    public CategorieView() throws SQLException {
+        this.consoleView = ConsoleFactory.getInstance();
     }
 
     public void displayCategories(List<Categorie> categories) {

@@ -1,16 +1,14 @@
 package controller;
 
 import model.Utilisateur;
-import view.ConsoleView;
 import view.MenuDemandeurView;
 
 import java.sql.SQLException;
 
 
 public class MenuDemandeurController {
-    private ConsoleView consoleView = new ConsoleView();
-    private MenuDemandeurView vueDemandeur = new MenuDemandeurView(consoleView);
-    private TicketController ticketController = new TicketController();
+    private final MenuDemandeurView vueDemandeur = new MenuDemandeurView();
+    private final TicketController ticketController = new TicketController();
 
     public MenuDemandeurController() throws SQLException {
     }
@@ -25,16 +23,16 @@ public class MenuDemandeurController {
                     ticketController.listAllTicketsByDemandeur(utilisateur.getId());
                     break;
                 case 2:
-                    ticketController.displayTicketDetail();
+                    ticketController.displayTicketDetail(utilisateur);
                     break;
                 case 3:
                     ticketController.createTicket(utilisateur);
                     break;
                 case 4:
-                    ticketController.cancelTicket();
+                    ticketController.cancelTicket(utilisateur);
                     break;
                 case 5:
-                    ticketController.closeTicket();
+                    ticketController.closeTicket(utilisateur);
                     break;
                 case 0:
                     exit = true;

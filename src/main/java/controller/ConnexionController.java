@@ -3,23 +3,26 @@ package controller;
 import dao.UtilisateurDAO;
 import dao.UtilisateurDAOImpl;
 import model.Utilisateur;
+import util.ConsoleFactory;
 import view.ConsoleView;
 
 import java.sql.SQLException;
-import java.util.Scanner;
 
 public class ConnexionController {
-    private ConsoleView view = new ConsoleView();
-    private UtilisateurDAO utilisateurDao = new UtilisateurDAOImpl();
+    private final UtilisateurDAO utilisateurDao = new UtilisateurDAOImpl();
+    private final ConsoleView consoleView = ConsoleFactory.getInstance();
 
     public ConnexionController() throws SQLException {
     }
 
     public Utilisateur lancer(){
-        Utilisateur utilisateur =null;
 
-        while(utilisateur == null){
-            String email= view.connexion();
+        String email= consoleView.connexion();
+        Utilisateur utilisateur = utilisateurDao.findByEmail(email);
+        while(utilisateur == null || utilisateur.getActif() == 0){
+            if (consoleView.questionRetourneString("[exit] for quit : ").equals("exit")) return null;
+
+            email= consoleView.connexion();
             utilisateur = utilisateurDao.findByEmail(email);
         }
 

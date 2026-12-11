@@ -3,21 +3,27 @@ package view;
 import java.util.Scanner;
 
 public class ConsoleView {
-    private Scanner scan;
+    private final Scanner scan;
 
-    public ConsoleView() {
-        this.scan = new Scanner(System.in);
+    public ConsoleView(Scanner scanner) {
+        this.scan = scanner;
     }
 
     public String questionRetourneString(String s) {
         System.out.print(s);
-        String reponse = this.scan.nextLine();
-        return reponse;
+        return this.scan.nextLine();
     }
 
     public int questionRetourneEntier(String s) {
+        Integer reponse = null;
+        while (reponse == null){
         System.out.print(s);
-        int reponse = this.scan.nextInt();
+            if (scan.hasNextInt()){
+                reponse = scan.nextInt();
+            } else {
+                scan.next();
+            }
+        }
         scan.nextLine();
         return reponse;
     }

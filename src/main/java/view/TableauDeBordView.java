@@ -1,13 +1,15 @@
 package view;
 
-import java.util.Scanner;
+
+import util.ConsoleFactory;
+
+import java.sql.SQLException;
 
 public class TableauDeBordView {
+    private ConsoleView consoleView;
 
-    private Scanner scan;
-
-    public TableauDeBordView(Scanner scan) {
-        this.scan = scan;
+    public TableauDeBordView() throws SQLException {
+        this.consoleView = ConsoleFactory.getInstance();
     }
 
 }
