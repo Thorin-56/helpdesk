@@ -62,9 +62,9 @@ public class MenuController {
         String[] actions_text = {
                 "Lister les tickets", "Lister les tickets", "Afficher le détail d'un ticket", "Prendre en charge un ticket",
                 "Résoudre un ticket", "Créer un nouveau ticket", "Annuler un ticket",
-                "Fermer un ticket résolu"
+                "Fermer un ticket résolu", "Refuser un ticket résolu"
         };
-        int[] actions_demandeur = {1, 2, 5, 6, 7};
+        int[] actions_demandeur = {1, 2, 5, 6, 7, 8};
         int[] actions_technicien = {0, 2, 3, 4};
         int[] actions = (utilisateur.getRole() == Role.DEMANDEUR ? actions_demandeur : actions_technicien);
 
@@ -114,6 +114,10 @@ public class MenuController {
                 case 8:
                     consoleView.accueilMessage(utilisateur, "Fermer Ticket", true);
                     ticketController.closeTicket(utilisateur);
+                    break;
+                case 9:
+                    consoleView.accueilMessage(utilisateur, "Refuser Ticket Résolu", true);
+                    ticketController.refuserTicketResolu(utilisateur);
                     break;
                 case 0:
                     exit = true;

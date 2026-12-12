@@ -74,6 +74,22 @@ public class TicketController {
         }
     }
 
+    public void refuserTicketResolu(Utilisateur utilisateur) {
+        Ticket ticket = getTicket(utilisateur);
+        if (ticket == null) return;
+
+        if (ticket.getStatut() == StatutTicket.RESOLU) {
+            ticket.setStatus(StatutTicket.EN_COURS);
+            ticket.setDate_resolution(null);
+            ticket.setSolution(null);
+            ticketDAO.update(ticket);
+            Historique historique = new Historique(StatutTicket.RESOLU, StatutTicket.EN_COURS, LocalDateTime.now(), utilisateur, ticket);
+            historiqueDAO.add(historique);
+        } else {
+            consoleView.message("Le ticket doit être : RESOLU");
+        }
+    }
+
     public void cancelTicket(Utilisateur utilisateur) {
         Ticket ticket = getTicket(utilisateur);
         if (ticket == null) return;
@@ -132,7 +148,7 @@ public class TicketController {
 
         ticket.setStatus(StatutTicket.RESOLU);
         ticket.setSolution(solution);
-        ticket.setDate_resolutuon(LocalDateTime.now());
+        ticket.setDate_resolution(LocalDateTime.now());
         ticketDAO.update(ticket);
         Historique historique = new Historique(StatutTicket.EN_COURS, StatutTicket.RESOLU, LocalDateTime.now(), utilisateur, ticket);
         historiqueDAO.add(historique);
