@@ -39,12 +39,12 @@ public class TicketController {
     }
 
     public void listAllTickets() {
-        List<Ticket> tickets = ticketDAO.findall();
+        List<Ticket> tickets = ticketDAO.findAll();
         ticketView.displayTickets(tickets);
     }
 
     public void listAllTicketsByStatut(StatutTicket statut) {
-        List<Ticket> tickets = ticketDAO.findByStatus(statut);
+        List<Ticket> tickets = ticketDAO.findByStatut(statut);
         ticketView.displayTickets(tickets);
     }
 
@@ -64,7 +64,7 @@ public class TicketController {
         Ticket ticket = getTicket(utilisateur);
         if (ticket == null) return;
 
-        if (ticket.getStatus() == StatutTicket.RESOLU) {
+        if (ticket.getStatut() == StatutTicket.RESOLU) {
             ticket.setStatus(StatutTicket.FERME);
             ticketDAO.update(ticket);
             Historique historique = new Historique(StatutTicket.RESOLU, StatutTicket.FERME, LocalDateTime.now(), utilisateur, ticket);
@@ -77,7 +77,7 @@ public class TicketController {
     public void cancelTicket(Utilisateur utilisateur) {
         Ticket ticket = getTicket(utilisateur);
         if (ticket == null) return;
-        if (ticket.getStatus() == StatutTicket.NOUVEAU) {
+        if (ticket.getStatut() == StatutTicket.NOUVEAU) {
             ticket.setStatus(StatutTicket.ANNULE);
             ticketDAO.update(ticket);
             Historique historique = new Historique(StatutTicket.NOUVEAU, StatutTicket.ANNULE, LocalDateTime.now(), utilisateur, ticket);
@@ -91,10 +91,10 @@ public class TicketController {
         Ticket ticket = getTicket(utilisateur);
         if (ticket == null) return;
         if (ticket.getTechnicien() != null) {
-            consoleView.message("Le ticket a déjà était prix par " + ticket.getTechnicien().getIdentity());
+            consoleView.message("Le ticket a déjà était pris par " + ticket.getTechnicien().getIdentity());
             return;
         }
-        if (ticket.getStatus() == StatutTicket.NOUVEAU) {
+        if (ticket.getStatut() == StatutTicket.NOUVEAU) {
             ticket.setTechnicien(utilisateur);
             ticket.setStatus(StatutTicket.EN_COURS);
             ticketDAO.update(ticket);
@@ -110,18 +110,29 @@ public class TicketController {
             consoleView.message("Vous devez d'abort prendre en charge le ticket");
             return;
         }
-        if (ticket.getStatus() != StatutTicket.EN_COURS) {
-            consoleView.message("Ce ticket est " + ticket.getStatus());
+        if (ticket.getStatut() != StatutTicket.EN_COURS) {
+            consoleView.message("Ce ticket est " + ticket.getStatut());
             return;
         }
         if (ticket.getTechnicien().getId() != utilisateur.getId()) {
             consoleView.message("Ce ticket a était pris en charge par un autre technicien");
             return;
         }
-        String solution = consoleView.questionRetourneString("Solution : ");
+        String solution = "";
+        while (solution.length() < 20) {
+            solution = consoleView.questionRetourneString("Solution : ");
+
+            if (solution.isEmpty()) {
+                return;
+            }
+            if (solution.length() < 20) {
+                consoleView.message("La Solution doit faire plus de 20 charactère (" + solution.length() + "/20)");
+            }
+        }
 
         ticket.setStatus(StatutTicket.RESOLU);
         ticket.setSolution(solution);
+        ticket.setDate_resolutuon(LocalDateTime.now());
         ticketDAO.update(ticket);
         Historique historique = new Historique(StatutTicket.EN_COURS, StatutTicket.RESOLU, LocalDateTime.now(), utilisateur, ticket);
         historiqueDAO.add(historique);
@@ -166,7 +177,7 @@ public class TicketController {
             }
 
             // Si tout les champs sont vide l'action est annulé
-            if ((titre.isEmpty() && categorie == null && !priorite_valide)){
+            if ((titre.isEmpty() && categorie == null && !priorite_valide)) {
                 return;
             }
 
@@ -174,7 +185,7 @@ public class TicketController {
 
         Ticket ticket = new Ticket(titre, description, Priorite.valueOf(priorite), StatutTicket.NOUVEAU, LocalDateTime.now(), utilisateur, categorie);
         ticketDAO.add(ticket);
-        Historique historique = new Historique(null, ticket.getStatus(), LocalDateTime.now(), utilisateur, ticket);
+        Historique historique = new Historique(null, ticket.getStatut(), LocalDateTime.now(), utilisateur, ticket);
         historiqueDAO.add(historique);
     }
 

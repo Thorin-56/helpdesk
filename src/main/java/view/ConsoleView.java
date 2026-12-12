@@ -41,7 +41,7 @@ public class ConsoleView {
 
     public void accueilMessage(Utilisateur utilisateur, String titre, boolean showAccueilMessage) {
         String accueil = "===== Helpdesk TechNord – " + utilisateur.getIdentity() + " (" + utilisateur.getRole() + ") =====";
-        if (showAccueilMessage) System.out.println(accueil);
+        if (showAccueilMessage) System.out.println("\n"+accueil);
         int lenghtEcart = accueil.length() - titre.length();
         if (lenghtEcart <= 1) {
             System.out.println(titre);

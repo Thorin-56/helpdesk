@@ -15,10 +15,10 @@ public class TicketView {
     }
 
     public String[] addTicket(String titre, String description, String categorie, String priorite) {
-        String new_titre = consoleView.questionRetourneString("Titre du ticket ["+titre+"]: ");
-        String new_description = consoleView.questionRetourneString("Description du ticket ["+description+"]: ");
-        String new_categorie = consoleView.questionRetourneString("Catégorie du ticket ["+categorie+"]: ");
-        String new_priorite = consoleView.questionRetourneString("Priorité du ticket [BASSE/NORMALE/HAUTE] ["+priorite+"]: ");
+        String new_titre = consoleView.questionRetourneString("Titre du ticket [" + titre + "]: ");
+        String new_description = consoleView.questionRetourneString("Description du ticket [" + description + "]: ");
+        String new_categorie = consoleView.questionRetourneString("Catégorie du ticket [" + categorie + "]: ");
+        String new_priorite = consoleView.questionRetourneString("Priorité du ticket [BASSE/NORMALE/HAUTE] [" + priorite + "]: ");
 
         titre = new_titre.isEmpty() ? titre : new_titre;
         description = new_description.isEmpty() ? description : new_description;
@@ -30,7 +30,7 @@ public class TicketView {
 
     public void displayTickets(List<Ticket> tickets) {
         for (Ticket ticket : tickets) {
-            System.out.printf("[%s] - %s [%s]\n", ticket.getId(), ticket.getTitre(), ticket.getStatus());
+            System.out.printf("[%s] - %s [%s]\n", ticket.getId(), ticket.getTitre(), ticket.getStatut());
         }
     }
 
@@ -46,7 +46,7 @@ public class TicketView {
                 ticket.getId(), ticket.getTitre(),
                 ticket.getDescription(),
                 ticket.getDemandeur().getEmail(), ticket.getTechnicien() == null ? "/" : ticket.getTechnicien().getEmail(),
-                ticket.getCategorie().getLibelle(), ticket.getStatus(),
+                ticket.getCategorie().getLibelle(), ticket.getStatut(),
                 ticket.getSolution());
         System.out.println("Historique : ");
         for (Historique historique : historiques) {

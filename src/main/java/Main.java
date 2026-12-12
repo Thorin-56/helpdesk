@@ -4,19 +4,22 @@ import model.Utilisateur;
 
 import java.sql.SQLException;
 
-void main() throws SQLException {
+public class Main {
 
-    boolean exit = false;
+    void main() throws SQLException {
 
-    while (!exit) {
-        ConnexionController connexionController = new ConnexionController();
-        MenuController menuController = new MenuController();
+        boolean exit = false;
 
-        Utilisateur utilisateur = connexionController.lancer();
-        if (utilisateur == null) {
-            exit = true;
-        } else {
-            menuController.menu(utilisateur);
+        while (!exit) {
+            ConnexionController connexionController = new ConnexionController();
+            MenuController menuController = new MenuController();
+
+            Utilisateur utilisateur = connexionController.lancer();
+            if (utilisateur == null) {
+                exit = true;
+            } else {
+                menuController.menu(utilisateur);
+            }
         }
     }
 }

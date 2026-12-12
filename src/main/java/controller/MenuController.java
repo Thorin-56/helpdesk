@@ -13,6 +13,7 @@ public class MenuController {
     private final MenuView menuView = new MenuView();
     private final TicketController ticketController = new TicketController();
     private final CategorieController categorieController = new CategorieController();
+    private final TableauDeBordController tableauDeBordController = new TableauDeBordController();
 
     public MenuController() throws SQLException {
     }
@@ -47,6 +48,8 @@ public class MenuController {
                     menuCategorie(utilisateur);
                     break;
                 case 3:
+                    consoleView.accueilMessage(utilisateur, "Tableau de Bord", true);
+                    tableauDeBordController.tableauDeBord(utilisateur);
                     break;
                 case 0:
                     exit = true;
