@@ -15,17 +15,6 @@ public class HistoriqueDAOImpl implements HistoriqueDAO {
         this.connection = ConnectionFactory.getInstance();
     }
 
-    static public Historique fromResultSet(ResultSet rs, String table_name) throws SQLException {
-        return new Historique(
-                rs.getInt(table_name + ".id_historique"),
-                rs.getString("historique.ancien_statut") == null ? null : StatutTicket.valueOf(rs.getString("historique.ancien_statut")),
-                rs.getString("historique.nouveau_statut") == null ? null : StatutTicket.valueOf(rs.getString("historique.nouveau_statut")),
-                rs.getTimestamp(table_name + ".date_action").toLocalDateTime(),
-                UtilisateurDAOImpl.fromResultSet(rs),
-                TicketDAOImpl.fromResultSet(rs)
-        );
-    }
-
     static public Historique fromResultSet(ResultSet rs) throws SQLException {
         return new Historique(
                 rs.getInt("historique.id_historique"),
@@ -71,7 +60,7 @@ public class HistoriqueDAOImpl implements HistoriqueDAO {
                     "utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur LEFT JOIN " +
                     "utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien JOIN " +
                     "categorie on categorie.id_categorie = ticket.id_categorie JOIN " +
-                    "utilisateur on utilisateur.id_utilisateur = historique.id_auteur");
+                    "utilisateur on utilisateur.id_utilisateur = historique.id_auteur ORDER BY historique.id_historique");
 
             ResultSet rs = pst.executeQuery();
             List<Historique> historiques = new ArrayList<>();
@@ -96,7 +85,7 @@ public class HistoriqueDAOImpl implements HistoriqueDAO {
                     "utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur LEFT JOIN " +
                     "utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien JOIN " +
                     "categorie on categorie.id_categorie = ticket.id_categorie JOIN " +
-                    "utilisateur on utilisateur.id_utilisateur = historique.id_auteur WHERE historique.id_ticket = ?");
+                    "utilisateur on utilisateur.id_utilisateur = historique.id_auteur WHERE historique.id_ticket = ? ORDER BY historique.id_historique");
             pst.setInt(1, id);
             ResultSet rs = pst.executeQuery();
             List<Historique> historiques = new ArrayList<>();

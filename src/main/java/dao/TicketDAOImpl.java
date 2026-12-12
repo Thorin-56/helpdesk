@@ -6,7 +6,6 @@ import model.Ticket;
 import util.ConnectionFactory;
 
 import java.sql.*;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -63,7 +62,7 @@ public class TicketDAOImpl implements TicketDAO {
             pst = connection.prepareStatement("SELECT * FROM ticket JOIN " +
                     "helpdesk.categorie on categorie.id_categorie = ticket.id_categorie join " +
                     "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur LEFT join " +
-                    "helpdesk.utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien");
+                    "helpdesk.utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien ORDER BY ticket.id_ticket");
 
             ResultSet rs = pst.executeQuery();
             List<Ticket> tickets = new ArrayList<>();
@@ -86,7 +85,7 @@ public class TicketDAOImpl implements TicketDAO {
             pst = connection.prepareStatement("SELECT * FROM ticket LEFT JOIN " +
                     "helpdesk.categorie on categorie.id_categorie = ticket.id_categorie LEFT join " +
                     "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur LEFT join " +
-                    "helpdesk.utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien WHERE statut like ?");
+                    "helpdesk.utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien WHERE statut = ? ORDER BY ticket.id_ticket");
             pst.setString(1, statut.toString());
             ResultSet rs = pst.executeQuery();
             List<Ticket> tickets = new ArrayList<>();
@@ -109,7 +108,7 @@ public class TicketDAOImpl implements TicketDAO {
             pst = connection.prepareStatement("SELECT * FROM ticket LEFT JOIN " +
                     "helpdesk.categorie on categorie.id_categorie = ticket.id_categorie LEFT JOIN " +
                     "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur LEFT JOIN " +
-                    "helpdesk.utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien WHERE demandeur.id_utilisateur = ?");
+                    "helpdesk.utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien WHERE demandeur.id_utilisateur = ? ORDER BY ticket.id_ticket");
             pst.setInt(1, id);
             ResultSet rs = pst.executeQuery();
             List<Ticket> tickets = new ArrayList<>();

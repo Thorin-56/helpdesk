@@ -8,7 +8,6 @@ import view.TicketView;
 
 import java.sql.SQLException;
 import java.time.LocalDateTime;
-import java.util.Arrays;
 import java.util.List;
 
 public class TicketController {
@@ -25,7 +24,9 @@ public class TicketController {
     }
 
     public Ticket getTicket(Utilisateur utilisateur) {
-        Ticket ticket = ticketDAO.find(consoleView.questionRetourneEntier("Id du ticket : "));
+        Integer id = consoleView.questionRetourneEntier("Id du ticket : ");
+        if (id == null) return null;
+        Ticket ticket = ticketDAO.find(id);
         if (ticket == null) {
             consoleView.message("Ticket Invalide");
             return null;
@@ -103,11 +104,8 @@ public class TicketController {
     }
 
     public void resoudreTicket(Utilisateur utilisateur) {
-        Ticket ticket = ticketDAO.find(consoleView.questionRetourneEntier("Id du ticket : "));
-        if (ticket == null) {
-            consoleView.message("Ticket Invalide");
-            return;
-        }
+        Ticket ticket = getTicket(utilisateur);
+        if (ticket == null) return;
         if (ticket.getTechnicien() == null) {
             consoleView.message("Vous devez d'abort prendre en charge le ticket");
             return;
@@ -136,10 +134,13 @@ public class TicketController {
         String description = "";
         Categorie categorie = null;
         String priorite = "";
-        boolean priorite_valide = false;
-        do {
 
+        boolean priorite_valide;
+
+        do {
+            // Si une mauvaise valeur et entré les valeurs correctes sont gardés par défaut
             String[] values = ticketView.addTicket(titre, description, categorie == null ? "" : categorie.getLibelle(), priorite);
+
             titre = values[0];
             description = values[1];
             categorie = categorieDAO.findByLibelle(values[2]);
@@ -148,9 +149,8 @@ public class TicketController {
             if (titre.isEmpty()) consoleView.message("Le titre ne doit pas être vide !");
             if (categorie == null) {
                 consoleView.message("Cette catégorie n'existe pas !");
-                categorieController.affAll();
+                categorieController.displayAll();
             }
-            ;
             priorite_valide = false;
             for (Priorite i : Priorite.values()) {
                 if (i.toString().equals(priorite)) {
@@ -163,6 +163,11 @@ public class TicketController {
                 for (Priorite i : Priorite.values()) {
                     System.out.println(i.toString());
                 }
+            }
+
+            // Si tout les champs sont vide l'action est annulé
+            if ((titre.isEmpty() && categorie == null && !priorite_valide)){
+                return;
             }
 
         } while (titre.isEmpty() || categorie == null || !priorite_valide);

@@ -17,13 +17,19 @@ public class ConnexionController {
 
     public Utilisateur lancer(){
 
-        String email= consoleView.connexion();
-        Utilisateur utilisateur = utilisateurDao.findByEmail(email);
+        String email;
+        Utilisateur utilisateur = null;
         while(utilisateur == null || utilisateur.getActif() == 0){
-            if (consoleView.questionRetourneString("[exit] for quit : ").equals("exit")) return null;
-
             email= consoleView.connexion();
             utilisateur = utilisateurDao.findByEmail(email);
+
+            if (utilisateur != null && utilisateur.getActif() == 0){
+                consoleView.message("Ce compte est inactif");
+            }
+            if (email.isEmpty() || email.equalsIgnoreCase("exit")) {
+                String exit = consoleView.questionRetourneString("Voulez vous quitter définitivement (y/n)[y] : ");
+                if (exit.equalsIgnoreCase("y") || exit.isEmpty()) return null;
+            }
         }
 
         return utilisateur;

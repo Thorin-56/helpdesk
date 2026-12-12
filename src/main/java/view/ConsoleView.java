@@ -1,5 +1,7 @@
 package view;
 
+import model.Utilisateur;
+
 import java.util.Scanner;
 
 public class ConsoleView {
@@ -14,25 +16,42 @@ public class ConsoleView {
         return this.scan.nextLine();
     }
 
-    public int questionRetourneEntier(String s) {
-        Integer reponse = null;
-        while (reponse == null){
-        System.out.print(s);
-            if (scan.hasNextInt()){
-                reponse = scan.nextInt();
-            } else {
-                scan.next();
+    public Integer questionRetourneEntier(String s) {
+        while (true) {
+            System.out.print(s);
+            String value = scan.nextLine();
+            if (value.isEmpty()) {
+                return null;
+            }
+            try {
+                return Integer.parseInt(value);
+            } catch (NumberFormatException e) {
+                System.out.println("Veuillez saisir un nombre entier.");
             }
         }
-        scan.nextLine();
-        return reponse;
     }
 
     public void message(String s) {
         System.out.println(s);
     }
 
-    public String connexion(){
+    public String connexion() {
         return questionRetourneString("Saisissez vôtre email : ");
+    }
+
+    public void accueilMessage(Utilisateur utilisateur, String titre, boolean showAccueilMessage) {
+        String accueil = "===== Helpdesk TechNord – " + utilisateur.getIdentity() + " (" + utilisateur.getRole() + ") =====";
+        if (showAccueilMessage) System.out.println(accueil);
+        int lenghtEcart = accueil.length() - titre.length();
+        if (lenghtEcart <= 1) {
+            System.out.println(titre);
+        } else {
+            if (lenghtEcart % 2 == 1) {
+                titre += " ";
+                lenghtEcart -= 1;
+            }
+            String delimit = "=".repeat((lenghtEcart / 2) - 1);
+            System.out.println(delimit + " " + titre + " " + delimit);
+        }
     }
 }

@@ -29,19 +29,20 @@ public class TicketView {
     }
 
     public void displayTickets(List<Ticket> tickets) {
-        System.out.println("Tickets existantes : \n");
         for (Ticket ticket : tickets) {
-            System.out.printf("Ticket[%s] : %s\n", ticket.getId(), ticket.getTitre());
+            System.out.printf("[%s] - %s [%s]\n", ticket.getId(), ticket.getTitre(), ticket.getStatus());
         }
     }
 
     public void displayTicketDetails(Ticket ticket, List<Historique> historiques) {
         System.out.printf(
-                "Ticket[%s] : %s \n" +
-                        "Description : %s \n" +
-                        "Demandeur : %s | Technicien : %s \n" +
-                        "Catégorie : %s | Status : %s \n" +
-                        "Solution : %s \n",
+                """
+                        Ticket[%s] : %s\s
+                        Description : %s\s
+                        Demandeur : %s | Technicien : %s\s
+                        Catégorie : %s | Status : %s\s
+                        Solution : %s\s
+                        """,
                 ticket.getId(), ticket.getTitre(),
                 ticket.getDescription(),
                 ticket.getDemandeur().getEmail(), ticket.getTechnicien() == null ? "/" : ticket.getTechnicien().getEmail(),
