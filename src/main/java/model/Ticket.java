@@ -92,7 +92,7 @@ public class Ticket {
         return date_resolutuon;
     }
 
-    public void setDate_resolutuon(LocalDateTime date_resolutuon) {
+    public void setDate_resolution(LocalDateTime date_resolutuon) {
         this.date_resolutuon = date_resolutuon;
     }
 
