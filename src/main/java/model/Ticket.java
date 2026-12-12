@@ -1,6 +1,5 @@
 package model;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class Ticket {
@@ -32,14 +31,11 @@ public class Ticket {
     }
 
     public Ticket(String titre, String description, Priorite priorite, StatutTicket status, LocalDateTime date_creation, Utilisateur demandeur, Categorie categorie) {
-        this.id = id;
         this.titre = titre;
         this.description = description;
         this.priorite = priorite;
         this.status = status;
         this.date_creation = date_creation;
-        this.solution = solution;
-        this.technicien = technicien;
         this.demandeur = demandeur;
         this.categorie = categorie;
     }
@@ -76,7 +72,7 @@ public class Ticket {
         this.priorite = priorite;
     }
 
-    public StatutTicket getStatus() {
+    public StatutTicket getStatut() {
         return status;
     }
 

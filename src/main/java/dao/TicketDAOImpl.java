@@ -56,7 +56,7 @@ public class TicketDAOImpl implements TicketDAO {
     }
 
     @Override
-    public List<Ticket> findall() {
+    public List<Ticket> findAll() {
         PreparedStatement pst;
         try {
             pst = connection.prepareStatement("SELECT * FROM ticket JOIN " +
@@ -79,7 +79,7 @@ public class TicketDAOImpl implements TicketDAO {
     }
 
     @Override
-    public List<Ticket> findByStatus(StatutTicket statut) {
+    public List<Ticket> findByStatut(StatutTicket statut) {
         PreparedStatement pst;
         try {
             pst = connection.prepareStatement("SELECT * FROM ticket LEFT JOIN " +
@@ -125,6 +125,29 @@ public class TicketDAOImpl implements TicketDAO {
     }
 
     @Override
+    public List<Ticket> findByTechnicien(int id) {
+        PreparedStatement pst;
+        try {
+            pst = connection.prepareStatement("SELECT * FROM ticket LEFT JOIN " +
+                    "helpdesk.categorie on categorie.id_categorie = ticket.id_categorie LEFT JOIN " +
+                    "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur LEFT JOIN " +
+                    "helpdesk.utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien WHERE technicien.id_utilisateur = ? ORDER BY ticket.id_ticket");
+            pst.setInt(1, id);
+            ResultSet rs = pst.executeQuery();
+            List<Ticket> tickets = new ArrayList<>();
+            while (rs.next()) {
+                Ticket u = TicketDAOImpl.fromResultSet(rs);
+                tickets.add(u);
+            }
+            pst.close();
+            return tickets;
+
+        } catch (SQLException error) {
+            throw new RuntimeException(error);
+        }
+    }
+
+    @Override
     public boolean add(Ticket ticket) {
         PreparedStatement pst;
         try {
@@ -132,7 +155,7 @@ public class TicketDAOImpl implements TicketDAO {
             pst.setString(1, ticket.getTitre());
             pst.setString(2, ticket.getDescription());
             pst.setString(3, ticket.getPriorite().toString());
-            pst.setString(4, ticket.getStatus().toString());
+            pst.setString(4, ticket.getStatut().toString());
             pst.setInt(5, ticket.getDemandeur().getId());
             pst.setInt(6, ticket.getCategorie().getId());
             pst.setTimestamp(7, Timestamp.valueOf(ticket.getDate_creation()));
@@ -157,7 +180,7 @@ public class TicketDAOImpl implements TicketDAO {
             pst.setString(1, ticket.getTitre());
             pst.setString(2, ticket.getDescription());
             pst.setString(3, ticket.getPriorite().toString());
-            pst.setString(4, ticket.getStatus().toString());
+            pst.setString(4, ticket.getStatut().toString());
             pst.setInt(5, ticket.getDemandeur().getId());
             if (ticket.getTechnicien() != null) {
                 pst.setInt(6, ticket.getTechnicien().getId());
