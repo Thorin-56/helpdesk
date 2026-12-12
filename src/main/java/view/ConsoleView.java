@@ -1,32 +1,57 @@
 package view;
 
+import model.Utilisateur;
+
 import java.util.Scanner;
 
 public class ConsoleView {
-    private Scanner scan;
+    private final Scanner scan;
 
-    public ConsoleView() {
-        this.scan = new Scanner(System.in);
+    public ConsoleView(Scanner scanner) {
+        this.scan = scanner;
     }
 
     public String questionRetourneString(String s) {
         System.out.print(s);
-        String reponse = this.scan.nextLine();
-        return reponse;
+        return this.scan.nextLine();
     }
 
-    public int questionRetourneEntier(String s) {
-        System.out.print(s);
-        int reponse = this.scan.nextInt();
-        scan.nextLine();
-        return reponse;
+    public Integer questionRetourneEntier(String s) {
+        while (true) {
+            System.out.print(s);
+            String value = scan.nextLine();
+            if (value.isEmpty()) {
+                return null;
+            }
+            try {
+                return Integer.parseInt(value);
+            } catch (NumberFormatException e) {
+                System.out.println("Veuillez saisir un nombre entier.");
+            }
+        }
     }
 
     public void message(String s) {
         System.out.println(s);
     }
 
-    public String connexion(){
+    public String connexion() {
         return questionRetourneString("Saisissez vôtre email : ");
+    }
+
+    public void accueilMessage(Utilisateur utilisateur, String titre, boolean showAccueilMessage) {
+        String accueil = "===== Helpdesk TechNord – " + utilisateur.getIdentity() + " (" + utilisateur.getRole() + ") =====";
+        if (showAccueilMessage) System.out.println(accueil);
+        int lenghtEcart = accueil.length() - titre.length();
+        if (lenghtEcart <= 1) {
+            System.out.println(titre);
+        } else {
+            if (lenghtEcart % 2 == 1) {
+                titre += " ";
+                lenghtEcart -= 1;
+            }
+            String delimit = "=".repeat((lenghtEcart / 2) - 1);
+            System.out.println(delimit + " " + titre + " " + delimit);
+        }
     }
 }

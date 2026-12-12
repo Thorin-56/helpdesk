@@ -2,16 +2,16 @@ package model;
 
 public class Utilisateur {
     private int id;
-    private String prenom;
     private String nom;
+    private String prenom;
     private String email;
     private Role role;
     private int actif;
 
-    public Utilisateur(int id, String prenom, String nom, String email, Role role, int actif) {
+    public Utilisateur(int id, String nom, String prenom, String email, Role role, int actif) {
         this.id = id;
-        this.prenom = prenom;
         this.nom = nom;
+        this.prenom = prenom;
         this.email = email;
         this.role = role;
         this.actif = actif;
@@ -63,6 +63,10 @@ public class Utilisateur {
 
     public void setPrenom(String prenom) {
         this.prenom = prenom;
+    }
+
+    public String getIdentity() {
+        return prenom + " " + nom;
     }
 
     @Override

@@ -83,7 +83,7 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     public List<Utilisateur> findall() {
         PreparedStatement pst;
         try {
-            pst = connection.prepareStatement("SELECT * FROM utilisateur");
+            pst = connection.prepareStatement("SELECT * FROM utilisateur ORDER BY utilisateur.id_utilisateur");
             ResultSet rs = pst.executeQuery();
             List<Utilisateur> utilisateurs = new ArrayList<>();
             while (rs.next()) {

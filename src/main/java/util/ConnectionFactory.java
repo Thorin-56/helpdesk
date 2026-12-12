@@ -1,13 +1,16 @@
 package util;
 
+import io.github.cdimascio.dotenv.Dotenv;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class ConnectionFactory {
-    private static final String URL= "jdbc:mysql://127.0.0.1:3306/helpdesk";
-    private static final String USER="root";
-    private static final String PASSWORD="";
+    private static Dotenv env = Dotenv.load();
+    private static final String URL= "jdbc:mysql://"+env.get("DB_HOST")+":"+env.get("DB_PORT")+"/"+env.get("DB_DATABASE")+"";
+    private static final String USER=env.get("DB_USER");
+    private static final String PASSWORD=env.get("DB_PASSWORD");
     private static Connection instance;
 
     public static synchronized Connection getInstance() throws SQLException {

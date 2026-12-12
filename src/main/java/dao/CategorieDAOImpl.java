@@ -44,7 +44,7 @@ public class CategorieDAOImpl implements CategorieDAO {
     public List<Categorie> findall() {
         PreparedStatement pst;
         try {
-            pst = connection.prepareStatement("SELECT * FROM categorie");
+            pst = connection.prepareStatement("SELECT * FROM categorie ORDER BY id_categorie");
             ResultSet rs = pst.executeQuery();
             List<Categorie> categories = new ArrayList<>();
             while (rs.next()) {
@@ -63,10 +63,9 @@ public class CategorieDAOImpl implements CategorieDAO {
     public Categorie findByLibelle(String libelle) {
         PreparedStatement pst;
         try {
-            pst = connection.prepareStatement("SELECT * FROM categorie WHERE libelle like ?");
+            pst = connection.prepareStatement("SELECT * FROM categorie WHERE libelle = ? ORDER BY id_categorie");
             pst.setString(1, libelle);
             ResultSet rs = pst.executeQuery();
-            List<Categorie> categories = new ArrayList<>();
             if (!rs.next()) {
                 return null;
             }
