@@ -255,14 +255,11 @@ public class TicketController {
         }
         String solution = "";
         while (solution.length() < 20) {
-            solution = consoleView.questionRetourneString("Solution : ");
+            solution = consoleView.questionRetourneString("Solution : ", 20);
 
             if (solution.isEmpty()) {
                 consoleView.message("Resolution annulé", "blue");
                 return;
-            }
-            if (solution.length() < 20) {
-                consoleView.message("La Solution doit faire plus de 20 charactère (" + solution.length() + "/20)", "yellow");
             }
         }
 

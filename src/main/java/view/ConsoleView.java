@@ -16,6 +16,21 @@ public class ConsoleView {
         return this.scan.nextLine().trim();
     }
 
+    public String questionRetourneString(String s, int min) {
+        String value = "";
+        while (value.length() < min){
+        System.out.print(s);
+            value = scan.nextLine().trim();
+            if (value.trim().isEmpty()){
+                return "";
+            }
+            if (value.length() < min){
+                message("Minimum " + min + " attendu ("+value.length()+"/"+min+")", "yellow");
+            }
+        }
+        return value.trim();
+    }
+
     public Integer questionRetourneEntier(String s) {
         while (true) {
             System.out.print(s);
@@ -47,8 +62,14 @@ public class ConsoleView {
     }
 
     public void accueilMessage(Utilisateur utilisateur, String titre, boolean showAccueilMessage) {
-        String accueil = "===== Helpdesk TechNord – " + utilisateur.getIdentity() + " (" + utilisateur.getRole() + ") =====";
-        if (showAccueilMessage) System.out.println("\n"+accueil);
+        String accueil;
+        if (utilisateur != null) {
+            accueil = "===== Helpdesk TechNord – " + utilisateur.getIdentity() + " (" + utilisateur.getRole() + ") =====";
+        } else {
+            accueil = "===== Helpdesk TechNord  =====";
+        }
+
+        if (showAccueilMessage) System.out.println("\n" + accueil);
         int lenghtEcart = accueil.length() - titre.length();
         if (lenghtEcart <= 1) {
             System.out.println(titre);
@@ -62,7 +83,7 @@ public class ConsoleView {
         }
     }
 
-    public void setColor(String color){
+    public void setColor(String color) {
         String ansiColor = switch (color) {
             case "red" -> "\u001B[31m";
             case "green" -> "\u001B[32m";

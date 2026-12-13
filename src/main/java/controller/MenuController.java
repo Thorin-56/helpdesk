@@ -11,9 +11,11 @@ import java.sql.SQLException;
 public class MenuController {
     private final ConsoleView consoleView = ConsoleFactory.getInstance();
     private final MenuView menuView = new MenuView();
+
     private final TicketController ticketController = new TicketController();
     private final CategorieController categorieController = new CategorieController();
     private final TableauDeBordController tableauDeBordController = new TableauDeBordController();
+    private final ConnexionController connexionController = new ConnexionController();
 
     public MenuController() throws SQLException {
     }
@@ -50,6 +52,38 @@ public class MenuController {
                 case 3:
                     consoleView.accueilMessage(utilisateur, "Tableau de Bord", true);
                     tableauDeBordController.tableauDeBord(utilisateur);
+                    break;
+                case 0:
+                    exit = true;
+            }
+
+        }
+    }
+
+    public void menuAccueil() {
+        String[] actions_text = {
+                "Se Connecter", "S'inscrire"
+        };
+        Utilisateur utilisateur;
+        boolean exit = false;
+        while (!exit) {
+
+            int choix = menuView.menu(null, "Accueil", actions_text);
+            if (choix < 0 || choix > actions_text.length) {
+                choix = -1;
+            }
+            switch (choix) {
+                case 1:
+                    utilisateur = connexionController.connexion();
+                    if (utilisateur != null) {
+                        menu(utilisateur);
+                    }
+                    break;
+                case 2:
+                    utilisateur = connexionController.inscription();
+                    if (utilisateur != null) {
+                        menu(utilisateur);
+                    }
                     break;
                 case 0:
                     exit = true;

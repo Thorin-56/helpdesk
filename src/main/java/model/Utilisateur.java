@@ -21,6 +21,15 @@ public class Utilisateur {
         this.actif = actif;
     }
 
+    public Utilisateur(String nom, String prenom, String email, String password, Role role, int actif) {
+        this.nom = nom;
+        this.prenom = prenom;
+        this.email = email;
+        this.password = password;
+        this.role = role;
+        this.actif = actif;
+    }
+
     public int getId() {
         return id;
     }

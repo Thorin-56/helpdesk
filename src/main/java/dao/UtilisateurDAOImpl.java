@@ -104,12 +104,13 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     public boolean add(Utilisateur utilisateur) {
         PreparedStatement pst;
         try {
-            pst = connection.prepareStatement("INSERT INTO utilisateur (nom, prenom, email, role, actif) VALUES (?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
+            pst = connection.prepareStatement("INSERT INTO utilisateur (nom, prenom, email, password_hash, role, actif) VALUES (?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
             pst.setString(1, utilisateur.getNom());
             pst.setString(2, utilisateur.getPrenom());
             pst.setString(3, utilisateur.getEmail());
-            pst.setString(4, utilisateur.getRole().toString());
-            pst.setInt(5, utilisateur.getActif());
+            pst.setString(4, utilisateur.getPassword());
+            pst.setString(5, utilisateur.getRole().toString());
+            pst.setInt(6, utilisateur.getActif());
             int row = pst.executeUpdate();
             ResultSet generatedKeys = pst.getGeneratedKeys();
             generatedKeys.next();
@@ -126,13 +127,14 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     public boolean update(Utilisateur utilisateur) {
         PreparedStatement pst;
         try {
-            pst = connection.prepareStatement("UPDATE utilisateur SET nom=?, prenom=?, email=?, role=?, actif=? WHERE id_utilisateur=?");
+            pst = connection.prepareStatement("UPDATE utilisateur SET nom=?, prenom=?, email=?, password_hash=?, role=?, actif=? WHERE id_utilisateur=?");
             pst.setString(1, utilisateur.getNom());
             pst.setString(2, utilisateur.getNom());
             pst.setString(3, utilisateur.getEmail());
-            pst.setString(4, utilisateur.getRole().toString());
-            pst.setInt(5, utilisateur.getActif());
-            pst.setInt(6, utilisateur.getId());
+            pst.setString(4, utilisateur.getPassword());
+            pst.setString(5, utilisateur.getRole().toString());
+            pst.setInt(6, utilisateur.getActif());
+            pst.setInt(7, utilisateur.getId());
             int row = pst.executeUpdate();
             pst.close();
             return row > 0;

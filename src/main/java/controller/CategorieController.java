@@ -35,13 +35,10 @@ public class CategorieController {
     public void addCategorie() {
         String libelle = "";
         while (libelle.length() < 3) {
-            libelle = consoleView.questionRetourneString("Nom de la catégorie [enter pour annuler] : ");
+            libelle = consoleView.questionRetourneString("Nom de la catégorie [enter pour annuler] : ", 5);
             if (libelle.isEmpty()) {
                 consoleView.message("Ajout annulé", "blue");
                 return;
-            }
-            if (libelle.length() < 3) {
-                consoleView.message("Le nom doit fair au moins 3 charactères", "yellow");
             }
         }
         categorieDAO.add(new Categorie(libelle));
