@@ -41,7 +41,7 @@ public class CategorieDAOImpl implements CategorieDAO {
     }
 
     @Override
-    public List<Categorie> findall() {
+    public List<Categorie> findAll() {
         PreparedStatement pst;
         try {
             pst = connection.prepareStatement("SELECT * FROM categorie ORDER BY id_categorie");

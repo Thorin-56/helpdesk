@@ -13,7 +13,7 @@ public class ConsoleView {
 
     public String questionRetourneString(String s) {
         System.out.print(s);
-        return this.scan.nextLine();
+        return this.scan.nextLine().trim();
     }
 
     public Integer questionRetourneEntier(String s) {
@@ -35,6 +35,13 @@ public class ConsoleView {
         System.out.println(s);
     }
 
+
+    public void message(String s, String color) {
+        setColor(color);
+        System.out.println(s);
+        setColor("reset");
+    }
+
     public String connexion() {
         return questionRetourneString("Saisissez vôtre email : ");
     }
@@ -54,4 +61,17 @@ public class ConsoleView {
             System.out.println(delimit + " " + titre + " " + delimit);
         }
     }
+
+    public void setColor(String color){
+        String ansiColor = switch (color) {
+            case "red" -> "\u001B[31m";
+            case "green" -> "\u001B[32m";
+            case "yellow" -> "\u001B[33m";
+            case "blue" -> "\u001B[34m";
+            case "cyan" -> "\u001B[36m";
+            default -> "\u001B[0m";
+        };
+        System.out.print(ansiColor);
+    }
+
 }

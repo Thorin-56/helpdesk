@@ -125,6 +125,54 @@ public class TicketDAOImpl implements TicketDAO {
     }
 
     @Override
+    public List<Ticket> findByDemandeurAndStatus(int id, StatutTicket statut) {
+        PreparedStatement pst;
+        try {
+            pst = connection.prepareStatement("SELECT * FROM ticket LEFT JOIN " +
+                    "helpdesk.categorie on categorie.id_categorie = ticket.id_categorie LEFT JOIN " +
+                    "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur LEFT JOIN " +
+                    "helpdesk.utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien WHERE demandeur.id_utilisateur = ? AND ticket.statut = ? ORDER BY ticket.id_ticket");
+            pst.setInt(1, id);
+            pst.setString(2, statut.toString());
+            ResultSet rs = pst.executeQuery();
+            List<Ticket> tickets = new ArrayList<>();
+            while (rs.next()) {
+                Ticket u = TicketDAOImpl.fromResultSet(rs);
+                tickets.add(u);
+            }
+            pst.close();
+            return tickets;
+
+        } catch (SQLException error) {
+            throw new RuntimeException(error);
+        }
+    }
+
+    @Override
+    public List<Ticket> findByTechnicienAndStatus(int id, StatutTicket statut) {
+        PreparedStatement pst;
+        try {
+            pst = connection.prepareStatement("SELECT * FROM ticket LEFT JOIN " +
+                    "helpdesk.categorie on categorie.id_categorie = ticket.id_categorie LEFT JOIN " +
+                    "helpdesk.utilisateur demandeur on demandeur.id_utilisateur = ticket.id_demandeur LEFT JOIN " +
+                    "helpdesk.utilisateur technicien on technicien.id_utilisateur = ticket.id_technicien WHERE technicien.id_utilisateur = ? AND ticket.statut = ? ORDER BY ticket.id_ticket");
+            pst.setInt(1, id);
+            pst.setString(2, statut.toString());
+            ResultSet rs = pst.executeQuery();
+            List<Ticket> tickets = new ArrayList<>();
+            while (rs.next()) {
+                Ticket u = TicketDAOImpl.fromResultSet(rs);
+                tickets.add(u);
+            }
+            pst.close();
+            return tickets;
+
+        } catch (SQLException error) {
+            throw new RuntimeException(error);
+        }
+    }
+
+    @Override
     public List<Ticket> findByTechnicien(int id) {
         PreparedStatement pst;
         try {
