@@ -31,6 +31,26 @@ public class ConsoleView {
         return value.trim();
     }
 
+    public String questionRetourneString(String s, int min, int max) {
+        if (min > max){
+            throw new RuntimeException("min doit etre inferieur a max");
+        }
+        String value = "";
+        while (value.length() < min || value.length() > max){
+        System.out.print(s);
+            value = scan.nextLine().trim();
+            if (value.trim().isEmpty()){
+                return "";
+            }
+            if (value.length() < min){
+                message("Minimum " + min + " attendu ("+value.length()+"/"+min+")", "yellow");
+            } else if (value.length() > max){
+                message("Maximum " + max + " attendu ("+value.length()+"/"+max+")", "yellow");
+            }
+        }
+        return value.trim();
+    }
+
     public Integer questionRetourneEntier(String s) {
         while (true) {
             System.out.print(s);
