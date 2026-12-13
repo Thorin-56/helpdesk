@@ -17,6 +17,7 @@ public class TicketController {
     private final HistoriqueDAO historiqueDAO = new HistoriqueDAOImpl();
 
     private final CategorieController categorieController = new CategorieController();
+    private final CommentaireController commentaireController = new CommentaireController();
 
     private final TicketView ticketView = new TicketView();
     private final ConsoleView consoleView = ConsoleFactory.getInstance();
@@ -135,9 +136,10 @@ public class TicketController {
     }
 
 
-    public void displayTicketDetail(Ticket ticket) {
+    public void displayTicketDetail(Utilisateur utilisateur, Ticket ticket) {
         List<Historique> historique = historiqueDAO.findByTicket(ticket.getId());
-        ticketView.displayTicketDetails(ticket, historique);
+        ticketView.displayTicketDetails(utilisateur, ticket, historique);
+        commentaireController.displayTicketCommentaire(utilisateur, ticket);
     }
 
     public void closeTicket(Utilisateur utilisateur, Ticket ticket) {

@@ -2,6 +2,7 @@ package view;
 
 import model.Historique;
 import model.Ticket;
+import model.Utilisateur;
 import util.ConsoleFactory;
 
 import java.sql.SQLException;
@@ -42,22 +43,24 @@ public class TicketView {
         }
     }
 
-    public void displayTicketDetails(Ticket ticket, List<Historique> historiques) {
+    public void displayTicketDetails(Utilisateur utilisateur, Ticket ticket, List<Historique> historiques) {
         consoleView.setColor("cyan");
         System.out.printf(
                 """
                         ID            : %03d%-27s | Création    : %s
                         Titre         : %-30s | Description : %s
                         Demandeur     : %-30s | Technicien  : %s
-                        Catégorie     : %-30s | Status      : %s
-                        Solution      : %-30s | Résolution  : %s
+                        Status        : %-30s | Catégorie   : %s
+                        Résolution    : %-30s | Solution    : %s
                         """,
                 ticket.getId(), "", ticket.getDateCreation().format(DateTimeFormatter.ofPattern("dd/MM/uuuu HH:mm:ss")),
                 ticket.getTitre(), ticket.getDescription(),
                 ticket.getDemandeur().getEmail(), ticket.getTechnicien() == null ? "/" : ticket.getTechnicien().getEmail(),
                 ticket.getCategorie().getLibelle(), ticket.getStatut(),
-                ticket.getSolution() == null ? "/" : ticket.getSolution(), ticket.getDateResolution() == null ? "/" : ticket.getDateResolution().format(DateTimeFormatter.ofPattern("dd/MM/uuuu HH:mm:ss")));
-        System.out.println("Historique : ");
+                ticket.getDateResolution() == null ? "/" : ticket.getDateResolution().format(DateTimeFormatter.ofPattern("dd/MM/uuuu HH:mm:ss")), ticket.getSolution() == null ? "/" : ticket.getSolution());
+        consoleView.setColor("blue");
+        consoleView.accueilMessage(utilisateur, "Historique", false);
+        consoleView.setColor("cyan");
         for (Historique historique : historiques) {
             System.out.printf("%-8s => %-8s  [%s]\n", historique.getAncienStatut(), historique.getNouveauStatut(), historique.getDateAction().format(DateTimeFormatter.ofPattern("dd/MM/uuuu HH:mm:ss")));
         }
@@ -67,7 +70,6 @@ public class TicketView {
     public void displayTicketsOptions(List<Ticket> tickets) {
         consoleView.setColor("cyan");
         int lenght = 0;
-        String text;
         for (Ticket ticket : tickets) {
             if (lenght > 150){
                 System.out.println();

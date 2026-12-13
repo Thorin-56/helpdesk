@@ -17,6 +17,7 @@ public class MenuController {
     private final CategorieController categorieController = new CategorieController();
     private final TableauDeBordController tableauDeBordController = new TableauDeBordController();
     private final UtilisateurController utilisateurController = new UtilisateurController();
+    private final CommentaireController commentaireController = new CommentaireController();
 
     public MenuController() throws SQLException {
     }
@@ -243,11 +244,11 @@ public class MenuController {
         String[] actions_text = {
                 "Afficher le détail", "Prendre en charge le ticket",
                 "Résoudre le ticket", "Fermer le ticket",
-                "Refuser la résolution", "Annuler le ticket"
+                "Refuser la résolution", "Annuler le ticket", "Ajouter un commantaire"
         };
 
-        int[] actions_demandeur = {0, 3, 4, 5};
-        int[] actions_technicien = {0, 1, 2};
+        int[] actions_demandeur = {0, 3, 4, 5, 6};
+        int[] actions_technicien = {0, 1, 2, 6};
         int[] actions = (utilisateur.getRole() == Role.DEMANDEUR ? actions_demandeur : actions_technicien);
 
         String[] options = new String[actions.length];
@@ -267,7 +268,7 @@ public class MenuController {
             switch (choix) {
                 case 1:
                     consoleView.accueilMessage(utilisateur, "Detail Ticket", true);
-                    ticketController.displayTicketDetail(ticket);
+                    ticketController.displayTicketDetail(utilisateur, ticket);
                     break;
                 case 2:
                     consoleView.accueilMessage(utilisateur, "Prendre en charge Ticket", true);
@@ -288,6 +289,10 @@ public class MenuController {
                 case 6:
                     consoleView.accueilMessage(utilisateur, "Annuler Ticket", true);
                     ticketController.cancelTicket(utilisateur, ticket);
+                    break;
+                case 7:
+                    consoleView.accueilMessage(utilisateur, "Ajouter Commentaire", true);
+                    commentaireController.ajouterCommentaire(utilisateur, ticket);
                     break;
                 case 0:
                     exit = true;
