@@ -1,6 +1,5 @@
 package dao;
 
-import model.Categorie;
 import model.Historique;
 
 import java.util.List;

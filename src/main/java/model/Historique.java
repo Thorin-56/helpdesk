@@ -20,7 +20,6 @@ public class Historique {
     }
 
     public Historique(StatutTicket ancien_statut, StatutTicket nouveau_statut, LocalDateTime date_action, Utilisateur auteur, Ticket ticket) {
-        this.id = id;
         this.ancien_statut = ancien_statut;
         this.nouveau_statut = nouveau_statut;
         this.date_action = date_action;

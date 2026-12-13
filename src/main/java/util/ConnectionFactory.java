@@ -7,8 +7,8 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class ConnectionFactory {
-    private static Dotenv env = Dotenv.load();
-    private static final String URL= "jdbc:mysql://"+env.get("DB_HOST")+":"+env.get("DB_PORT")+"/"+env.get("DB_DATABASE")+"";
+    private static final Dotenv env = Dotenv.load();
+    private static final String URL= "jdbc:mysql://"+env.get("DB_HOST")+":"+env.get("DB_PORT")+"/"+env.get("DB_DATABASE");
     private static final String USER=env.get("DB_USER");
     private static final String PASSWORD=env.get("DB_PASSWORD");
     private static Connection instance;
