@@ -15,6 +15,7 @@ public class TicketView {
     }
 
     public String[] addTicket(String titre, String description, String categorie, String priorite) {
+        consoleView.message("[Laissez tout vide pour annuler]");
         String new_titre = consoleView.questionRetourneString("Titre du ticket [" + titre + "]: ");
         String new_description = consoleView.questionRetourneString("Description du ticket [" + description + "]: ");
         String new_categorie = consoleView.questionRetourneString("Catégorie du ticket [" + categorie + "]: ");
@@ -29,12 +30,19 @@ public class TicketView {
     }
 
     public void displayTickets(List<Ticket> tickets) {
-        for (Ticket ticket : tickets) {
-            System.out.printf("[%s] - %s [%s]\n", ticket.getId(), ticket.getTitre(), ticket.getStatut());
+        if (tickets.isEmpty()) {
+            consoleView.message("Aucun tickets trouvé", "red");
+        } else {
+            consoleView.setColor("cyan");
+            for (Ticket ticket : tickets) {
+                System.out.printf("[%s] - %s [%s]\n", ticket.getId(), ticket.getTitre(), ticket.getStatut());
+            }
+            consoleView.setColor("reset");
         }
     }
 
     public void displayTicketDetails(Ticket ticket, List<Historique> historiques) {
+        consoleView.setColor("cyan");
         System.out.printf(
                 """
                         Ticket[%s] : %s\s
@@ -52,5 +60,23 @@ public class TicketView {
         for (Historique historique : historiques) {
             System.out.printf("%s => %s  [%s]\n", historique.getAncien_statut(), historique.getNouveau_statut(), historique.getDate_action());
         }
+        consoleView.setColor("reset");
+    }
+
+    public void displayTicketsOptions(List<Ticket> tickets) {
+        consoleView.setColor("cyan");
+        int lenght = 0;
+        String text;
+        for (Ticket ticket : tickets) {
+            if (lenght > 150){
+                System.out.println();
+                lenght = 0;
+            }
+            text = "["+ticket.getId()+"] "+ticket.getTitre()+" | ";
+            System.out.print(text);
+            lenght += text.length();
+        }
+        consoleView.setColor("reset");
+        System.out.println();
     }
 }

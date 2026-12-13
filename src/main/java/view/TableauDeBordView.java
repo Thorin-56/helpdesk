@@ -2,7 +2,6 @@ package view;
 
 
 import model.Categorie;
-
 import model.Utilisateur;
 import util.ConsoleFactory;
 
@@ -18,7 +17,10 @@ public class TableauDeBordView {
 
     public void tableauDeBordTechnicien(Utilisateur utilisateur, List<Categorie> categories, int[] globalTicketsStatut, int[] nbrGlobalTicketParCategorie, long globalTempsMoyenDeResolution, int[] ticketsStatut, int[] nbrTicketParCategorie, long tempsMoyenDeResolution) {
         System.out.println();
+        consoleView.setColor("blue");
         consoleView.accueilMessage(utilisateur, "Statistique Global", false);
+        consoleView.setColor("reset");
+        consoleView.setColor("cyan");
         System.out.println();
         System.out.printf("Tickets Nouveau: %s\n", globalTicketsStatut[0]);
         System.out.printf("Tickets En cours : %s\n", globalTicketsStatut[1]);
@@ -32,12 +34,16 @@ public class TableauDeBordView {
                         .replaceAll("(\\d[HMS])(?!$)", "$1 ")
                         .toLowerCase());
         System.out.println();
-        for (int i = 0; i < nbrGlobalTicketParCategorie.length; i++){
+        for (int i = 0; i < nbrGlobalTicketParCategorie.length; i++) {
             System.out.printf("%s : %s\n", categories.get(i).getLibelle(), nbrGlobalTicketParCategorie[i]);
         }
+        consoleView.setColor("reset");
 
         System.out.println();
+        consoleView.setColor("blue");
         consoleView.accueilMessage(utilisateur, "Statistique Personnel", false);
+        consoleView.setColor("reset");
+        consoleView.setColor("cyan");
         System.out.println();
         System.out.printf("Tickets En cours : %s\n", ticketsStatut[0]);
         System.out.printf("Tickets Résoluts : %s\n", ticketsStatut[1]);
@@ -49,16 +55,20 @@ public class TableauDeBordView {
                         .replaceAll("(\\d[HMS])(?!$)", "$1 ")
                         .toLowerCase());
         System.out.println();
-        for (int i = 0; i < nbrTicketParCategorie.length; i++){
+        for (int i = 0; i < nbrTicketParCategorie.length; i++) {
             System.out.printf("%s : %s\n", categories.get(i).getLibelle(), nbrTicketParCategorie[i]);
         }
+        consoleView.setColor("reset");
     }
 
     public void tableauDeBordDemandeur(Utilisateur utilisateur, List<Categorie> categories, int[] ticketsStatut, int[] nbrTicketParCategorie, long tempsMoyenDeResolution) {
 
         System.out.println();
+        consoleView.setColor("blue");
         consoleView.accueilMessage(utilisateur, "Statistique Personnel", false);
+        consoleView.setColor("reset");
         System.out.println();
+        consoleView.setColor("cyan");
         System.out.printf("Tickets Nouveaux: %s\n", ticketsStatut[0]);
         System.out.printf("Tickets En cours : %s\n", ticketsStatut[1]);
         System.out.printf("Tickets Résoluts : %s\n", ticketsStatut[2]);
@@ -71,9 +81,10 @@ public class TableauDeBordView {
                         .replaceAll("(\\d[HMS])(?!$)", "$1 ")
                         .toLowerCase());
         System.out.println();
-        for (int i = 0; i < nbrTicketParCategorie.length; i++){
+        for (int i = 0; i < nbrTicketParCategorie.length; i++) {
             System.out.printf("%s : %s\n", categories.get(i).getLibelle(), nbrTicketParCategorie[i]);
         }
+        consoleView.setColor("reset");
     }
 
 }

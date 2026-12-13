@@ -20,7 +20,7 @@ public class TableauDeBordController {
     }
 
     public void tableauDeBordTechnicien(Utilisateur utilisateur) {
-        List<Categorie> categories = categorieDAO.findall();
+        List<Categorie> categories = categorieDAO.findAll();
         List<Ticket> tousLesTickets = ticketDAO.findAll();
         List<Ticket> mesTickets = ticketDAO.findByTechnicien(utilisateur.getId());
 
@@ -39,7 +39,7 @@ public class TableauDeBordController {
     }
 
     public void tableauDeBordDemandeur(Utilisateur utilisateur) {
-        List<Categorie> categories = categorieDAO.findall();
+        List<Categorie> categories = categorieDAO.findAll();
         List<Ticket> mesTickets = ticketDAO.findByDemandeur(utilisateur.getId());
 
         tableauDeBordView.tableauDeBordDemandeur(

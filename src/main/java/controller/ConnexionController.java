@@ -24,11 +24,13 @@ public class ConnexionController {
             utilisateur = utilisateurDao.findByEmail(email);
 
             if (utilisateur != null && utilisateur.getActif() == 0){
-                consoleView.message("Ce compte est inactif");
+                consoleView.message("Ce compte est inactif", "yellow");
             }
             if (email.isEmpty() || email.equalsIgnoreCase("exit")) {
                 String exit = consoleView.questionRetourneString("Voulez vous quitter définitivement (y/n)[y] : ");
                 if (exit.equalsIgnoreCase("y") || exit.isEmpty()) return null;
+            } else if (utilisateur == null){
+                consoleView.message("Cet email n'existe pas", "yellow");
             }
         }
 

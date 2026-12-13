@@ -7,23 +7,30 @@ import java.sql.SQLException;
 import java.util.List;
 
 public class CategorieView {
-    private final ConsoleView consoleView;
+    private final ConsoleView consoleView = ConsoleFactory.getInstance();
 
     public CategorieView() throws SQLException {
-        this.consoleView = ConsoleFactory.getInstance();
     }
 
     public void displayCategories(List<Categorie> categories) {
-        for (Categorie categorie : categories) {
-            System.out.println("[" + categorie.getId() + "] - " + categorie.getLibelle());
+        if (categories.isEmpty()) {
+            consoleView.message("Aucune catégorie trouvé", "red");
+        } else {
+            consoleView.setColor("cyan");
+            for (Categorie categorie : categories) {
+                System.out.println("[" + categorie.getId() + "] - " + categorie.getLibelle());
+            }
+            consoleView.setColor("reset");
         }
     }
 
-    public String addCategories() {
-        return consoleView.questionRetourneString("Nom de la catégorie [enter pour annuler] : ");
+    public void displayCategorieOptions(List<Categorie> categories) {
+        consoleView.setColor("cyan");
+        for (Categorie categorie : categories) {
+            System.out.printf("[%s] %s | ", categorie.getId(), categorie.getLibelle());
+        }
+        consoleView.setColor("reset");
+        System.out.println();
     }
 
-    public int removeCategories() {
-        return consoleView.questionRetourneEntier("ID de la catégorie [enter pour annuler] : ");
-    }
 }
