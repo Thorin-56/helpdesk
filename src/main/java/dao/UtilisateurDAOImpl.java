@@ -129,7 +129,7 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
         try {
             pst = connection.prepareStatement("UPDATE utilisateur SET nom=?, prenom=?, email=?, password_hash=?, role=?, actif=? WHERE id_utilisateur=?");
             pst.setString(1, utilisateur.getNom());
-            pst.setString(2, utilisateur.getNom());
+            pst.setString(2, utilisateur.getPrenom());
             pst.setString(3, utilisateur.getEmail());
             pst.setString(4, utilisateur.getPassword());
             pst.setString(5, utilisateur.getRole().toString());
