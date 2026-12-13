@@ -11,19 +11,21 @@ import java.sql.SQLException;
 public class MenuController {
     private final ConsoleView consoleView = ConsoleFactory.getInstance();
     private final MenuView menuView = new MenuView();
+
     private final TicketController ticketController = new TicketController();
     private final CategorieController categorieController = new CategorieController();
     private final TableauDeBordController tableauDeBordController = new TableauDeBordController();
+    private final UtilisateurController utilisateurController = new UtilisateurController();
 
     public MenuController() throws SQLException {
     }
 
-    public void menu(Utilisateur utilisateur) {
+    public void menuPrincipal(Utilisateur utilisateur) {
         String[] actions_text = {
-                "Menu Ticket", "Menu Catégories", "Tableau de bord"
+                "Menu Ticket", "Menu Catégories", "Tableau de bord", "Profil"
         };
-        int[] actions_demandeur = {0, 2};
-        int[] actions_technicien = {0, 1, 2};
+        int[] actions_demandeur = {0, 2, 3};
+        int[] actions_technicien = {0, 1, 2, 3};
         int[] actions = (utilisateur.getRole() == Role.DEMANDEUR ? actions_demandeur : actions_technicien);
 
         String[] options = new String[actions.length];
@@ -50,6 +52,85 @@ public class MenuController {
                 case 3:
                     consoleView.accueilMessage(utilisateur, "Tableau de Bord", true);
                     tableauDeBordController.tableauDeBord(utilisateur);
+                    break;
+                case 4:
+                    menuProfil(utilisateur);
+                    exit = utilisateur.getActif() == 0;
+                    break;
+                case 0:
+                    exit = true;
+            }
+
+        }
+    }
+
+    public void menuAccueil() {
+        String[] actions_text = {
+                "Se Connecter", "S'inscrire"
+        };
+        Utilisateur utilisateur;
+        boolean exit = false;
+        while (!exit) {
+
+            int choix = menuView.menu(null, "Accueil", actions_text);
+            if (choix < 0 || choix > actions_text.length) {
+                choix = -1;
+            }
+            switch (choix) {
+                case 1:
+                    utilisateur = utilisateurController.connexion();
+                    if (utilisateur != null) {
+                        menuPrincipal(utilisateur);
+                    }
+                    break;
+                case 2:
+                    utilisateur = utilisateurController.inscription();
+                    if (utilisateur != null) {
+                        menuPrincipal(utilisateur);
+                    }
+                    break;
+                case 0:
+                    exit = true;
+            }
+
+        }
+    }
+
+    public void menuProfil(Utilisateur utilisateur) {
+        String[] actions_text = {
+                "Voir son profil", "Modifier son profil", "Supprimer son compte"
+        };
+
+        int[] actions_demandeur = {0, 1, 2};
+        int[] actions_technicien = {0, 1, 2};
+        int[] actions = (utilisateur.getRole() == Role.DEMANDEUR ? actions_demandeur : actions_technicien);
+
+        String[] options = new String[actions.length];
+        for (int i = 0; i < actions.length; i++) {
+            options[i] = actions_text[actions[i]];
+        }
+
+        boolean exit = false;
+        while (!exit) {
+
+            int choix = menuView.menu(utilisateur, "Profil", options);
+            if (choix > 0 && choix <= actions.length) {
+                choix = actions[choix - 1] + 1;
+            } else if (choix != 0) {
+                choix = -1;
+            }
+            switch (choix) {
+                case 1:
+                    consoleView.accueilMessage(utilisateur, "Votre Profil", true);
+                    utilisateurController.displayProfil(utilisateur);
+                    break;
+                case 2:
+                    consoleView.accueilMessage(utilisateur, "Modifier Profil", true);
+                    utilisateurController.changeProfil(utilisateur);
+                    break;
+                case 3:
+                    consoleView.accueilMessage(utilisateur, "Supprimer Profil", true);
+                    exit = utilisateurController.supprimerCompte(utilisateur);
                     break;
                 case 0:
                     exit = true;

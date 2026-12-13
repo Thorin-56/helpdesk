@@ -18,6 +18,8 @@ public class MenuView {
             System.out.println(i + ". " + options[i - 1]);
         }
         System.out.println("0. Quitter");
-        return consoleView.questionRetourneEntier("Choix : ");
+        Integer choix = consoleView.questionRetourneEntier("Choix : ");
+        if (choix == null) choix = -1;
+        return choix;
     }
 }
