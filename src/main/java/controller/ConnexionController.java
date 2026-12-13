@@ -15,25 +15,45 @@ public class ConnexionController {
     public ConnexionController() throws SQLException {
     }
 
-    public Utilisateur lancer(){
+    public Utilisateur lancer() {
 
         String email;
         Utilisateur utilisateur = null;
-        while(utilisateur == null || utilisateur.getActif() == 0){
-            email= consoleView.connexion();
+
+        // Deamnder l'email
+        while (utilisateur == null || utilisateur.getActif() == 0) {
+            email = consoleView.connexion();
             utilisateur = utilisateurDao.findByEmail(email);
 
-            if (utilisateur != null && utilisateur.getActif() == 0){
+            if (utilisateur != null && utilisateur.getActif() == 0) {
                 consoleView.message("Ce compte est inactif", "yellow");
             }
             if (email.isEmpty() || email.equalsIgnoreCase("exit")) {
-                String exit = consoleView.questionRetourneString("Voulez vous quitter définitivement (y/n)[y] : ");
+                String exit = consoleView.questionRetourneString("Quitter (y/n)[y] : ");
                 if (exit.equalsIgnoreCase("y") || exit.isEmpty()) return null;
-            } else if (utilisateur == null){
+            } else if (utilisateur == null) {
                 consoleView.message("Cet email n'existe pas", "yellow");
             }
         }
 
+
+        boolean password_verify = false;
+
+        // Deamnder le mot de passe
+        while (!password_verify) {
+            String password = consoleView.questionRetourneString("Votre mot de passe : ");
+
+            if (password.isEmpty()) {
+                String exit = consoleView.questionRetourneString("Quitter (y/n)[y] : ");
+                if (exit.equalsIgnoreCase("y") || exit.isEmpty()) return null;
+            }
+            password_verify = utilisateur.verifyPassword(password);
+            if (!password_verify) {
+                consoleView.message("Mot de passe incorrecte", "yellow");
+            }
+        }
+
+        consoleView.message("Vous êtes connecté", "green");
         return utilisateur;
     }
 }

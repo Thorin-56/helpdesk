@@ -1,18 +1,22 @@
 package model;
 
+import org.apache.commons.codec.digest.Crypt;
+
 public class Utilisateur {
     private int id;
     private String nom;
     private String prenom;
     private String email;
+    private String password;
     private Role role;
     private int actif;
 
-    public Utilisateur(int id, String nom, String prenom, String email, Role role, int actif) {
+    public Utilisateur(int id, String nom, String prenom, String email, String password, Role role, int actif) {
         this.id = id;
         this.nom = nom;
         this.prenom = prenom;
         this.email = email;
+        this.password = password;
         this.role = role;
         this.actif = actif;
     }
@@ -67,6 +71,18 @@ public class Utilisateur {
 
     public String getIdentity() {
         return prenom + " " + nom;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public boolean verifyPassword(String password){
+        return this.password.equals(Crypt.crypt(password, this.password));
     }
 
     @Override

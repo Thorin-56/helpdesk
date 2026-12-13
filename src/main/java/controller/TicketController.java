@@ -148,10 +148,10 @@ public class TicketController {
             ticketDAO.update(ticket);
             Historique historique = new Historique(StatutTicket.RESOLU, StatutTicket.FERME, LocalDateTime.now(), utilisateur, ticket);
             historiqueDAO.add(historique);
+            consoleView.message("Ticket a était fermé avec succès", "green");
         } else {
             consoleView.message("Le ticket doit être : RESOLU", "red");
         }
-        consoleView.message("Ticket a était fermé avec succès", "green");
     }
 
     public void refuserTicketResolu(Utilisateur utilisateur) {
@@ -174,10 +174,10 @@ public class TicketController {
             ticketDAO.update(ticket);
             Historique historique = new Historique(StatutTicket.RESOLU, StatutTicket.EN_COURS, LocalDateTime.now(), utilisateur, ticket);
             historiqueDAO.add(historique);
+            consoleView.message("La résolution du ticket a était refusé", "green");
         } else {
             consoleView.message("Le ticket doit être : RESOLU", "red");
         }
-        consoleView.message("La résolution du ticket a était refusé", "green");
     }
 
     public void cancelTicket(Utilisateur utilisateur) {
@@ -197,10 +197,10 @@ public class TicketController {
             ticketDAO.update(ticket);
             Historique historique = new Historique(StatutTicket.NOUVEAU, StatutTicket.ANNULE, LocalDateTime.now(), utilisateur, ticket);
             historiqueDAO.add(historique);
+            consoleView.message("le ticket a était annulé", "green");
         } else {
             consoleView.message("Le ticket doit être : NOUVEAU", "red");
         }
-        consoleView.message("le ticket a était annulé", "green");
     }
 
     public void takeTicket(Utilisateur utilisateur) {
@@ -225,8 +225,8 @@ public class TicketController {
             ticketDAO.update(ticket);
             Historique historique = new Historique(StatutTicket.NOUVEAU, StatutTicket.EN_COURS, LocalDateTime.now(), utilisateur, ticket);
             historiqueDAO.add(historique);
+            consoleView.message("Ticket prix en charge avec succès", "green");
         }
-        consoleView.message("Ticket prix en charge avec succès", "green");
     }
 
     public void resoudreTicket(Utilisateur utilisateur) {

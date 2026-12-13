@@ -22,6 +22,7 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
                     rs.getString(table_name + ".nom"),
                     rs.getString(table_name + ".prenom"),
                     rs.getString(table_name + ".email"),
+                    rs.getString(table_name + ".password_hash"),
                     Role.valueOf(rs.getString(table_name + ".role")),
                     rs.getInt(table_name + ".actif")
             );
@@ -36,6 +37,7 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
                 rs.getString("utilisateur.nom"),
                 rs.getString("utilisateur.prenom"),
                 rs.getString("utilisateur.email"),
+                rs.getString("utilisateur.password_hash"),
                 Role.valueOf(rs.getString("utilisateur.role")),
                 rs.getInt("utilisateur.actif")
         );
