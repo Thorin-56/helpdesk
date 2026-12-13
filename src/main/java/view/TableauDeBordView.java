@@ -19,14 +19,13 @@ public class TableauDeBordView {
         System.out.println();
         consoleView.setColor("blue");
         consoleView.accueilMessage(utilisateur, "Statistique Global", false);
-        consoleView.setColor("reset");
         consoleView.setColor("cyan");
         System.out.println();
-        System.out.printf("Tickets Nouveau: %s\n", globalTicketsStatut[0]);
-        System.out.printf("Tickets En cours : %s\n", globalTicketsStatut[1]);
-        System.out.printf("Tickets Résolut : %s\n", globalTicketsStatut[2]);
-        System.out.printf("Tickets Fermé : %s\n", globalTicketsStatut[3]);
-        System.out.printf("Tickets Annulé : %s\n", globalTicketsStatut[4]);
+        System.out.printf("Tickets Nouveau           : %s\n", globalTicketsStatut[0]);
+        System.out.printf("Tickets En cours          : %s\n", globalTicketsStatut[1]);
+        System.out.printf("Tickets Résolut           : %s\n", globalTicketsStatut[2]);
+        System.out.printf("Tickets Fermé             : %s\n", globalTicketsStatut[3]);
+        System.out.printf("Tickets Annulé            : %s\n", globalTicketsStatut[4]);
         System.out.printf("Temps moyen de résolution : %s\n",
                 Duration.ofSeconds(globalTempsMoyenDeResolution)
                         .toString()
@@ -35,9 +34,8 @@ public class TableauDeBordView {
                         .toLowerCase());
         System.out.println();
         for (int i = 0; i < nbrGlobalTicketParCategorie.length; i++) {
-            System.out.printf("%s : %s\n", categories.get(i).getLibelle(), nbrGlobalTicketParCategorie[i]);
+            System.out.printf("%-25s : %s\n", categories.get(i).getLibelle(), nbrGlobalTicketParCategorie[i]);
         }
-        consoleView.setColor("reset");
 
         System.out.println();
         consoleView.setColor("blue");
@@ -45,9 +43,9 @@ public class TableauDeBordView {
         consoleView.setColor("reset");
         consoleView.setColor("cyan");
         System.out.println();
-        System.out.printf("Tickets En cours : %s\n", ticketsStatut[0]);
-        System.out.printf("Tickets Résoluts : %s\n", ticketsStatut[1]);
-        System.out.printf("Tickets Fermés : %s\n", ticketsStatut[2]);
+        System.out.printf("Tickets En cours          : %s\n", ticketsStatut[0]);
+        System.out.printf("Tickets Résoluts          : %s\n", ticketsStatut[1]);
+        System.out.printf("Tickets Fermés            : %s\n", ticketsStatut[2]);
         System.out.printf("Temps moyen de résolution : %s\n",
                 Duration.ofSeconds(tempsMoyenDeResolution)
                         .toString()
@@ -56,7 +54,7 @@ public class TableauDeBordView {
                         .toLowerCase());
         System.out.println();
         for (int i = 0; i < nbrTicketParCategorie.length; i++) {
-            System.out.printf("%s : %s\n", categories.get(i).getLibelle(), nbrTicketParCategorie[i]);
+            System.out.printf("%-25s : %s\n", categories.get(i).getLibelle(), nbrTicketParCategorie[i]);
         }
         consoleView.setColor("reset");
     }
@@ -69,11 +67,11 @@ public class TableauDeBordView {
         consoleView.setColor("reset");
         System.out.println();
         consoleView.setColor("cyan");
-        System.out.printf("Tickets Nouveaux: %s\n", ticketsStatut[0]);
-        System.out.printf("Tickets En cours : %s\n", ticketsStatut[1]);
-        System.out.printf("Tickets Résoluts : %s\n", ticketsStatut[2]);
-        System.out.printf("Tickets Fermés : %s\n", ticketsStatut[3]);
-        System.out.printf("Tickets Annulés : %s\n", ticketsStatut[4]);
+        System.out.printf("Tickets Nouveaux          : %s\n", ticketsStatut[0]);
+        System.out.printf("Tickets En cours          : %s\n", ticketsStatut[1]);
+        System.out.printf("Tickets Résoluts          : %s\n", ticketsStatut[2]);
+        System.out.printf("Tickets Fermés            : %s\n", ticketsStatut[3]);
+        System.out.printf("Tickets Annulés           : %s\n", ticketsStatut[4]);
         System.out.printf("Temps moyen de résolution : %s\n",
                 Duration.ofSeconds(tempsMoyenDeResolution)
                         .toString()
@@ -82,7 +80,7 @@ public class TableauDeBordView {
                         .toLowerCase());
         System.out.println();
         for (int i = 0; i < nbrTicketParCategorie.length; i++) {
-            System.out.printf("%s : %s\n", categories.get(i).getLibelle(), nbrTicketParCategorie[i]);
+            System.out.printf("%-25s : %s\n", categories.get(i).getLibelle(), nbrTicketParCategorie[i]);
         }
         consoleView.setColor("reset");
     }

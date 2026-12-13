@@ -8,34 +8,34 @@ public class Ticket {
     private String description;
     private Priorite priorite;
     private StatutTicket status;
-    private LocalDateTime date_creation;
-    private LocalDateTime date_resolutuon;
+    private LocalDateTime dateCreation;
+    private LocalDateTime dateResolutuon;
     private String solution;
 
     private Utilisateur technicien;
     private Utilisateur demandeur;
     private Categorie categorie;
 
-    public Ticket(int id, String titre, String description, Priorite priorite, StatutTicket status, LocalDateTime date_creation, LocalDateTime date_resolution, String solution, Utilisateur technicien, Utilisateur demandeur, Categorie categorie) {
+    public Ticket(int id, String titre, String description, Priorite priorite, StatutTicket status, LocalDateTime dateCreation, LocalDateTime dateResolution, String solution, Utilisateur technicien, Utilisateur demandeur, Categorie categorie) {
         this.id = id;
         this.titre = titre;
         this.description = description;
         this.priorite = priorite;
         this.status = status;
-        this.date_creation = date_creation;
-        this.date_resolutuon = date_resolution;
+        this.dateCreation = dateCreation;
+        this.dateResolutuon = dateResolution;
         this.solution = solution;
         this.technicien = technicien;
         this.demandeur = demandeur;
         this.categorie = categorie;
     }
 
-    public Ticket(String titre, String description, Priorite priorite, StatutTicket status, LocalDateTime date_creation, Utilisateur demandeur, Categorie categorie) {
+    public Ticket(String titre, String description, Priorite priorite, StatutTicket status, LocalDateTime dateCreation, Utilisateur demandeur, Categorie categorie) {
         this.titre = titre;
         this.description = description;
         this.priorite = priorite;
         this.status = status;
-        this.date_creation = date_creation;
+        this.dateCreation = dateCreation;
         this.demandeur = demandeur;
         this.categorie = categorie;
     }
@@ -80,20 +80,20 @@ public class Ticket {
         this.status = status;
     }
 
-    public LocalDateTime getDate_creation() {
-        return date_creation;
+    public LocalDateTime getDateCreation() {
+        return dateCreation;
     }
 
-    public void setDate_creation(LocalDateTime date_creation) {
-        this.date_creation = date_creation;
+    public void setDateCreation(LocalDateTime date_creation) {
+        this.dateCreation = date_creation;
     }
 
-    public LocalDateTime getDate_resolutuon() {
-        return date_resolutuon;
+    public LocalDateTime getDateResolution() {
+        return dateResolutuon;
     }
 
-    public void setDate_resolution(LocalDateTime date_resolutuon) {
-        this.date_resolutuon = date_resolutuon;
+    public void setDateResolution(LocalDateTime date_resolutuon) {
+        this.dateResolutuon = date_resolutuon;
     }
 
     public String getSolution() {
@@ -136,8 +136,8 @@ public class Ticket {
                 ", description='" + description + '\'' +
                 ", priorite='" + priorite + '\'' +
                 ", status=" + status +
-                ", date_creation=" + date_creation +
-                ", date_resolutuon=" + date_resolutuon +
+                ", date_creation=" + dateCreation +
+                ", date_resolutuon=" + dateResolutuon +
                 ", solution='" + solution + '\'' +
                 ", technicien=" + technicien +
                 ", demandeur=" + demandeur +

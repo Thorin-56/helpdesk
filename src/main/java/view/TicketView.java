@@ -5,6 +5,7 @@ import model.Ticket;
 import util.ConsoleFactory;
 
 import java.sql.SQLException;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class TicketView {
@@ -35,7 +36,7 @@ public class TicketView {
         } else {
             consoleView.setColor("cyan");
             for (Ticket ticket : tickets) {
-                System.out.printf("[%s] - %s [%s]\n", ticket.getId(), ticket.getTitre(), ticket.getStatut());
+                System.out.printf("[%03d] - %-40s [%-8s]\n", ticket.getId(), ticket.getTitre(), ticket.getStatut());
             }
             consoleView.setColor("reset");
         }
@@ -45,20 +46,20 @@ public class TicketView {
         consoleView.setColor("cyan");
         System.out.printf(
                 """
-                        Ticket[%s] : %s\s
-                        Description : %s\s
-                        Demandeur : %s | Technicien : %s\s
-                        Catégorie : %s | Status : %s\s
-                        Solution : %s\s
+                        ID            : %03d%-27s | Création    : %s
+                        Titre         : %-30s | Description : %s
+                        Demandeur     : %-30s | Technicien  : %s
+                        Catégorie     : %-30s | Status      : %s
+                        Solution      : %-30s | Résolution  : %s
                         """,
-                ticket.getId(), ticket.getTitre(),
-                ticket.getDescription(),
+                ticket.getId(), "", ticket.getDateCreation().format(DateTimeFormatter.ofPattern("dd/MM/uuuu HH:mm:ss")),
+                ticket.getTitre(), ticket.getDescription(),
                 ticket.getDemandeur().getEmail(), ticket.getTechnicien() == null ? "/" : ticket.getTechnicien().getEmail(),
                 ticket.getCategorie().getLibelle(), ticket.getStatut(),
-                ticket.getSolution());
+                ticket.getSolution() == null ? "/" : ticket.getSolution(), ticket.getDateResolution() == null ? "/" : ticket.getDateResolution().format(DateTimeFormatter.ofPattern("dd/MM/uuuu HH:mm:ss")));
         System.out.println("Historique : ");
         for (Historique historique : historiques) {
-            System.out.printf("%s => %s  [%s]\n", historique.getAncien_statut(), historique.getNouveau_statut(), historique.getDate_action());
+            System.out.printf("%-8s => %-8s  [%s]\n", historique.getAncienStatut(), historique.getNouveauStatut(), historique.getDateAction().format(DateTimeFormatter.ofPattern("dd/MM/uuuu HH:mm:ss")));
         }
         consoleView.setColor("reset");
     }
@@ -72,9 +73,8 @@ public class TicketView {
                 System.out.println();
                 lenght = 0;
             }
-            text = "["+ticket.getId()+"] "+ticket.getTitre()+" | ";
-            System.out.print(text);
-            lenght += text.length();
+            System.out.printf("[%03d] %-50s  ", ticket.getId(), ticket.getTitre());
+            lenght += Math.max(ticket.getTitre().length(), 64) + 8;
         }
         consoleView.setColor("reset");
         System.out.println();

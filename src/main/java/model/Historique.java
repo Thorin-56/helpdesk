@@ -6,23 +6,23 @@ public class Historique {
     private int id;
     private Utilisateur auteur;
     private Ticket ticket;
-    private StatutTicket ancien_statut;
-    private StatutTicket nouveau_statut;
-    private LocalDateTime date_action ;
+    private StatutTicket ancienStatut;
+    private StatutTicket nouveauStatut;
+    private LocalDateTime dateAction;
 
-    public Historique(int id, StatutTicket ancien_statut, StatutTicket nouveau_statut, LocalDateTime date_action, Utilisateur auteur, Ticket ticket) {
+    public Historique(int id, StatutTicket ancienStatut, StatutTicket nouveauStatut, LocalDateTime dateAction, Utilisateur auteur, Ticket ticket) {
         this.id = id;
-        this.ancien_statut = ancien_statut;
-        this.nouveau_statut = nouveau_statut;
-        this.date_action = date_action;
+        this.ancienStatut = ancienStatut;
+        this.nouveauStatut = nouveauStatut;
+        this.dateAction = dateAction;
         this.auteur = auteur;
         this.ticket = ticket;
     }
 
-    public Historique(StatutTicket ancien_statut, StatutTicket nouveau_statut, LocalDateTime date_action, Utilisateur auteur, Ticket ticket) {
-        this.ancien_statut = ancien_statut;
-        this.nouveau_statut = nouveau_statut;
-        this.date_action = date_action;
+    public Historique(StatutTicket ancienStatut, StatutTicket nouveauStatut, LocalDateTime dateAction, Utilisateur auteur, Ticket ticket) {
+        this.ancienStatut = ancienStatut;
+        this.nouveauStatut = nouveauStatut;
+        this.dateAction = dateAction;
         this.auteur = auteur;
         this.ticket = ticket;
     }
@@ -35,28 +35,28 @@ public class Historique {
         this.id = id;
     }
 
-    public StatutTicket getAncien_statut() {
-        return ancien_statut;
+    public StatutTicket getAncienStatut() {
+        return ancienStatut;
     }
 
-    public void setAncien_statut(StatutTicket ancien_statut) {
-        this.ancien_statut = ancien_statut;
+    public void setAncienStatut(StatutTicket ancienStatut) {
+        this.ancienStatut = ancienStatut;
     }
 
-    public StatutTicket getNouveau_statut() {
-        return nouveau_statut;
+    public StatutTicket getNouveauStatut() {
+        return nouveauStatut;
     }
 
-    public void setNouveau_statut(StatutTicket nouveau_statut) {
-        this.nouveau_statut = nouveau_statut;
+    public void setNouveauStatut(StatutTicket nouveauStatut) {
+        this.nouveauStatut = nouveauStatut;
     }
 
-    public LocalDateTime getDate_action() {
-        return date_action;
+    public LocalDateTime getDateAction() {
+        return dateAction;
     }
 
-    public void setDate_action(LocalDateTime date_action) {
-        this.date_action = date_action;
+    public void setDateAction(LocalDateTime dateAction) {
+        this.dateAction = dateAction;
     }
 
     public Utilisateur getAuteur() {
@@ -79,9 +79,9 @@ public class Historique {
     public String toString() {
         return "Historique{" +
                 "id_historique=" + id +
-                ", ancien_statut='" + ancien_statut + '\'' +
-                ", nouveau_statut='" + nouveau_statut + '\'' +
-                ", date_action=" + date_action +
+                ", ancienStatut='" + ancienStatut + '\'' +
+                ", nouveauStatut='" + nouveauStatut + '\'' +
+                ", dateAction=" + dateAction +
                 ", auteur=" + auteur +
                 ", ticket=" + ticket +
                 '}';

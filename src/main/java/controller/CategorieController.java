@@ -56,13 +56,10 @@ public class CategorieController {
 
         String libelle = "";
         while (libelle.length() < 3) {
-            libelle = consoleView.questionRetourneString("Nom de la catégorie [enter pour annuler] : ");
+            libelle = consoleView.questionRetourneString("Nom de la catégorie [enter pour annuler] : ", 5);
             if (libelle.isEmpty()) {
                 consoleView.message("Suppression annulé", "blue");
                 return;
-            }
-            if (libelle.length() < 3) {
-                consoleView.message("Le nom doit fair au moins 3 charactères", "yellow");
             }
         }
         categorie.setLibelle(libelle);

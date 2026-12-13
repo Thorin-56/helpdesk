@@ -39,6 +39,30 @@ public class TicketController {
         return ticket;
     }
 
+    public Ticket selectTicket(Utilisateur utilisateur) {
+        List<Ticket> ticketsPossible;
+        if (utilisateur.getRole() == Role.DEMANDEUR) {
+            ticketsPossible = ticketDAO.findByDemandeur(utilisateur.getId());
+            if (ticketsPossible.isEmpty()) {
+                consoleView.message("Vous n'avais aucun ticket", "red");
+                return null;
+            }
+        } else {
+            ticketsPossible = ticketDAO.findAll();
+            if (ticketsPossible.isEmpty()) {
+                consoleView.message("Il n'existe aucun Ticket", "red");
+                return null;
+            }
+
+        }
+        ticketView.displayTicketsOptions(ticketsPossible);
+        Ticket ticket = getTicket(utilisateur);
+        if (ticket == null) {
+            consoleView.message("Selection annulé", "blue");
+        }
+        return ticket;
+    }
+
     public void listAllTickets() {
         List<Ticket> tickets = ticketDAO.findAll();
         ticketView.displayTickets(tickets);
@@ -55,7 +79,10 @@ public class TicketController {
                 tickets = ticketDAO.findAll();
             }
         }
-
+        if (tickets.isEmpty()) {
+            consoleView.message("Aucun ticket trouvé", "red");
+            return;
+        }
         for (StatutTicket statut : StatutTicket.values()) {
             List<Ticket> ticketsStatut = new ArrayList<>();
             for (Ticket ticket : tickets) {
@@ -63,6 +90,7 @@ public class TicketController {
             }
             if (ticketsStatut.isEmpty()) continue;
             System.out.println();
+            consoleView.setColor("blue");
             consoleView.accueilMessage(utilisateur, statut + "", false);
             ticketView.displayTickets(ticketsStatut);
         }
@@ -79,7 +107,10 @@ public class TicketController {
                 tickets = ticketDAO.findAll();
             }
         }
-
+        if (tickets.isEmpty()) {
+            consoleView.message("Aucun ticket trouvé", "red");
+            return;
+        }
         for (Categorie categorie : categorieDAO.findAll()) {
             List<Ticket> ticketsCategorie = new ArrayList<>();
             for (Ticket ticket : tickets) {
@@ -87,6 +118,7 @@ public class TicketController {
             }
             if (ticketsCategorie.isEmpty()) continue;
             System.out.println();
+            consoleView.setColor("blue");
             consoleView.accueilMessage(utilisateur, categorie.getLibelle(), false);
             ticketView.displayTickets(ticketsCategorie);
         }
@@ -103,46 +135,12 @@ public class TicketController {
     }
 
 
-    public void displayTicketDetail(Utilisateur utilisateur) {
-
-        List<Ticket> ticketsPossible;
-        if (utilisateur.getRole() == Role.DEMANDEUR) {
-            ticketsPossible = ticketDAO.findByDemandeur(utilisateur.getId());
-            if (ticketsPossible.isEmpty()) {
-                consoleView.message("Vous n'avais aucun ticket", "red");
-                return;
-            }
-        } else {
-            ticketsPossible = ticketDAO.findAll();
-            if (ticketsPossible.isEmpty()) {
-                consoleView.message("Il n'existe aucun Ticket", "red");
-                return;
-            }
-
-        }
-        ticketView.displayTicketsOptions(ticketsPossible);
-        Ticket ticket = getTicket(utilisateur);
-        if (ticket == null) {
-            consoleView.message("Affichage annulé", "blue");
-            return;
-        }
+    public void displayTicketDetail(Ticket ticket) {
         List<Historique> historique = historiqueDAO.findByTicket(ticket.getId());
         ticketView.displayTicketDetails(ticket, historique);
     }
 
-    public void closeTicket(Utilisateur utilisateur) {
-        List<Ticket> ticketsPossible = ticketDAO.findByDemandeurAndStatus(utilisateur.getId(), StatutTicket.RESOLU);
-        if (ticketsPossible.isEmpty()) {
-            consoleView.message("Aucun Ticket Résolu a fermer", "red");
-            return;
-        }
-        ticketView.displayTicketsOptions(ticketsPossible);
-        Ticket ticket = getTicket(utilisateur);
-        if (ticket == null) {
-            consoleView.message("Fermeture annulé", "blue");
-            return;
-        }
-
+    public void closeTicket(Utilisateur utilisateur, Ticket ticket) {
         if (ticket.getStatut() == StatutTicket.RESOLU) {
             ticket.setStatus(StatutTicket.FERME);
             ticketDAO.update(ticket);
@@ -154,22 +152,10 @@ public class TicketController {
         }
     }
 
-    public void refuserTicketResolu(Utilisateur utilisateur) {
-        List<Ticket> ticketsPossible = ticketDAO.findByDemandeurAndStatus(utilisateur.getId(), StatutTicket.RESOLU);
-        if (ticketsPossible.isEmpty()) {
-            consoleView.message("Aucun Ticket Résolu a refuser", "red");
-            return;
-        }
-        ticketView.displayTicketsOptions(ticketsPossible);
-        Ticket ticket = getTicket(utilisateur);
-        if (ticket == null) {
-            consoleView.message("Refu annulé", "blue");
-            return;
-        }
-
+    public void refuserTicketResolu(Utilisateur utilisateur, Ticket ticket) {
         if (ticket.getStatut() == StatutTicket.RESOLU) {
             ticket.setStatus(StatutTicket.EN_COURS);
-            ticket.setDate_resolution(null);
+            ticket.setDateResolution(null);
             ticket.setSolution(null);
             ticketDAO.update(ticket);
             Historique historique = new Historique(StatutTicket.RESOLU, StatutTicket.EN_COURS, LocalDateTime.now(), utilisateur, ticket);
@@ -180,18 +166,7 @@ public class TicketController {
         }
     }
 
-    public void cancelTicket(Utilisateur utilisateur) {
-        List<Ticket> ticketsPossible = ticketDAO.findByDemandeurAndStatus(utilisateur.getId(), StatutTicket.NOUVEAU);
-        if (ticketsPossible.isEmpty()) {
-            consoleView.message("Aucun Nouveau Ticket a annuler", "red");
-            return;
-        }
-        ticketView.displayTicketsOptions(ticketsPossible);
-        Ticket ticket = getTicket(utilisateur);
-        if (ticket == null) {
-            consoleView.message("Annulation annulé", "blue");
-            return;
-        }
+    public void cancelTicket(Utilisateur utilisateur, Ticket ticket) {
         if (ticket.getStatut() == StatutTicket.NOUVEAU) {
             ticket.setStatus(StatutTicket.ANNULE);
             ticketDAO.update(ticket);
@@ -203,50 +178,31 @@ public class TicketController {
         }
     }
 
-    public void takeTicket(Utilisateur utilisateur) {
-        List<Ticket> ticketsPossible = ticketDAO.findByStatut(StatutTicket.NOUVEAU);
-        if (ticketsPossible.isEmpty()) {
-            consoleView.message("Aucun Nouveau ticket a prendre", "red");
+    public void takeTicket(Utilisateur utilisateur, Ticket ticket) {
+        if (ticket.getStatut() != StatutTicket.NOUVEAU) {
+            consoleView.message("Le ticket doit être NOUVEAU", "red");
             return;
-        }
-        ticketView.displayTicketsOptions(ticketsPossible);
-        Ticket ticket = getTicket(utilisateur);
-        if (ticket == null) {
-            consoleView.message("Pris en charge annulé", "blue");
-            return;
-        }
-        if (ticket.getTechnicien() != null) {
+        } else if (ticket.getTechnicien() != null) {
             consoleView.message("Le ticket a déjà était pris par " + ticket.getTechnicien().getIdentity(), "red");
             return;
         }
-        if (ticket.getStatut() == StatutTicket.NOUVEAU) {
-            ticket.setTechnicien(utilisateur);
-            ticket.setStatus(StatutTicket.EN_COURS);
-            ticketDAO.update(ticket);
-            Historique historique = new Historique(StatutTicket.NOUVEAU, StatutTicket.EN_COURS, LocalDateTime.now(), utilisateur, ticket);
-            historiqueDAO.add(historique);
-            consoleView.message("Ticket prix en charge avec succès", "green");
-        }
+
+        ticket.setTechnicien(utilisateur);
+        ticket.setStatus(StatutTicket.EN_COURS);
+        ticketDAO.update(ticket);
+        Historique historique = new Historique(StatutTicket.NOUVEAU, StatutTicket.EN_COURS, LocalDateTime.now(), utilisateur, ticket);
+        historiqueDAO.add(historique);
+        consoleView.message("Ticket prix en charge avec succès", "green");
+
     }
 
-    public void resoudreTicket(Utilisateur utilisateur) {
-        List<Ticket> ticketsPossible = ticketDAO.findByTechnicienAndStatus(utilisateur.getId(), StatutTicket.EN_COURS);
-        if (ticketsPossible.isEmpty()) {
-            consoleView.message("Vous n'avez aucun Ticket en cours a résoudre", "red");
-            return;
-        }
-        ticketView.displayTicketsOptions(ticketsPossible);
-        Ticket ticket = getTicket(utilisateur);
-        if (ticket == null) {
-            consoleView.message("Resolution annulé", "blue");
+    public void resoudreTicket(Utilisateur utilisateur, Ticket ticket) {
+        if (ticket.getStatut() != StatutTicket.EN_COURS) {
+            consoleView.message("Ce ticket est " + ticket.getStatut(), "red");
             return;
         }
         if (ticket.getTechnicien() == null) {
             consoleView.message("Vous devez d'abort prendre en charge le ticket", "red");
-            return;
-        }
-        if (ticket.getStatut() != StatutTicket.EN_COURS) {
-            consoleView.message("Ce ticket est " + ticket.getStatut(), "red");
             return;
         }
         if (ticket.getTechnicien().getId() != utilisateur.getId()) {
@@ -265,7 +221,7 @@ public class TicketController {
 
         ticket.setStatus(StatutTicket.RESOLU);
         ticket.setSolution(solution);
-        ticket.setDate_resolution(LocalDateTime.now());
+        ticket.setDateResolution(LocalDateTime.now());
         ticketDAO.update(ticket);
         Historique historique = new Historique(StatutTicket.EN_COURS, StatutTicket.RESOLU, LocalDateTime.now(), utilisateur, ticket);
         historiqueDAO.add(historique);

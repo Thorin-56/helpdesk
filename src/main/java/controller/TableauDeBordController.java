@@ -88,7 +88,7 @@ public class TableauDeBordController {
         int nombre = 0;
         for (Ticket ticket : tickets) {
             if (ticket.getStatut() == StatutTicket.FERME) {
-                somme += Duration.between(ticket.getDate_creation(), ticket.getDate_resolutuon()).toSeconds();
+                somme += Duration.between(ticket.getDateCreation(), ticket.getDateResolution()).toSeconds();
                 nombre++;
             }
         }
