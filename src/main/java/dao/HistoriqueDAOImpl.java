@@ -108,9 +108,9 @@ public class HistoriqueDAOImpl implements HistoriqueDAO {
             pst = connection.prepareStatement("INSERT INTO historique (id_ticket, id_auteur, ancien_statut, nouveau_statut, date_action) VALUES (?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
             pst.setInt(1, historique.getTicket().getId());
             pst.setInt(2, historique.getAuteur().getId());
-            pst.setString(3, historique.getAncien_statut() == null ? null : historique.getAncien_statut().toString());
-            pst.setString(4, historique.getNouveau_statut() == null ? null : historique.getNouveau_statut().toString());
-            pst.setTimestamp(5, Timestamp.valueOf(historique.getDate_action()));
+            pst.setString(3, historique.getAncienStatut() == null ? null : historique.getAncienStatut().toString());
+            pst.setString(4, historique.getNouveauStatut() == null ? null : historique.getNouveauStatut().toString());
+            pst.setTimestamp(5, Timestamp.valueOf(historique.getDateAction()));
             int row = pst.executeUpdate();
             ResultSet generatedKeys = pst.getGeneratedKeys();
             generatedKeys.next();
@@ -130,9 +130,9 @@ public class HistoriqueDAOImpl implements HistoriqueDAO {
             pst = connection.prepareStatement("UPDATE historique SET id_ticket=?, id_auteur=?, ancien_statut=?, nouveau_statut=?, date_action=? WHERE id_historique=?");
             pst.setInt(1, historique.getTicket().getId());
             pst.setInt(2, historique.getAuteur().getId());
-            pst.setString(3, historique.getAncien_statut().toString());
-            pst.setString(4, historique.getNouveau_statut().toString());
-            pst.setTimestamp(5, Timestamp.valueOf(historique.getDate_action()));
+            pst.setString(3, historique.getAncienStatut().toString());
+            pst.setString(4, historique.getNouveauStatut().toString());
+            pst.setTimestamp(5, Timestamp.valueOf(historique.getDateAction()));
             pst.setInt(6, historique.getId());
             int row = pst.executeUpdate();
             pst.close();

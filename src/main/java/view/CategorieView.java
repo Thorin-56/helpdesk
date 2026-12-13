@@ -18,7 +18,7 @@ public class CategorieView {
         } else {
             consoleView.setColor("cyan");
             for (Categorie categorie : categories) {
-                System.out.println("[" + categorie.getId() + "] - " + categorie.getLibelle());
+                System.out.printf("[%03d] - %s\n", categorie.getId(), categorie.getLibelle());
             }
             consoleView.setColor("reset");
         }
@@ -27,7 +27,7 @@ public class CategorieView {
     public void displayCategorieOptions(List<Categorie> categories) {
         consoleView.setColor("cyan");
         for (Categorie categorie : categories) {
-            System.out.printf("[%s] %s | ", categorie.getId(), categorie.getLibelle());
+            System.out.printf("[%d] %s | ", categorie.getId(), categorie.getLibelle());
         }
         consoleView.setColor("reset");
         System.out.println();

@@ -206,7 +206,7 @@ public class TicketDAOImpl implements TicketDAO {
             pst.setString(4, ticket.getStatut().toString());
             pst.setInt(5, ticket.getDemandeur().getId());
             pst.setInt(6, ticket.getCategorie().getId());
-            pst.setTimestamp(7, Timestamp.valueOf(ticket.getDate_creation()));
+            pst.setTimestamp(7, Timestamp.valueOf(ticket.getDateCreation()));
 
             int row = pst.executeUpdate();
             ResultSet generatedKeys = pst.getGeneratedKeys();
@@ -236,9 +236,9 @@ public class TicketDAOImpl implements TicketDAO {
                 pst.setNull(6, Types.INTEGER);
             }
             pst.setInt(7, ticket.getCategorie().getId());
-            pst.setTimestamp(8, Timestamp.valueOf(ticket.getDate_creation()));
-            if (ticket.getDate_resolutuon() != null) {
-                pst.setTimestamp(9, Timestamp.valueOf(ticket.getDate_resolutuon()));
+            pst.setTimestamp(8, Timestamp.valueOf(ticket.getDateCreation()));
+            if (ticket.getDateResolution() != null) {
+                pst.setTimestamp(9, Timestamp.valueOf(ticket.getDateResolution()));
             } else {
                 pst.setNull(9, Types.TIMESTAMP);
             }

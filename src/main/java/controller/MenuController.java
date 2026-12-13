@@ -1,6 +1,7 @@
 package controller;
 
 import model.Role;
+import model.Ticket;
 import model.Utilisateur;
 import util.ConsoleFactory;
 import view.ConsoleView;
@@ -141,9 +142,9 @@ public class MenuController {
 
     public void menuTicket(Utilisateur utilisateur) {
         String[] actions_text = {
-                "Menu Afficher Tickets", "Menu Gerer Tickets"
+                "Menu Afficher Tickets", "Selectioner Tickets", "Créer un nouveau ticket"
         };
-        int[] actions_demandeur = {0, 1};
+        int[] actions_demandeur = {0, 1, 2};
         int[] actions_technicien = {0, 1};
         int[] actions = (utilisateur.getRole() == Role.DEMANDEUR ? actions_demandeur : actions_technicien);
 
@@ -163,10 +164,17 @@ public class MenuController {
             }
             switch (choix) {
                 case 1:
-                    menuListeTicket(utilisateur);
+                    menuAfficherTicket(utilisateur);
                     break;
                 case 2:
-                    menuGererTicket(utilisateur);
+                    Ticket ticket = ticketController.selectTicket(utilisateur);
+                    if (ticket != null) {
+                        menuTicketSelect(utilisateur, ticket);
+                    }
+                    break;
+                case 3:
+                    consoleView.accueilMessage(utilisateur, "Nouveau Ticket", true);
+                    ticketController.createTicket(utilisateur);
                     break;
                 case 0:
                     exit = true;
@@ -175,15 +183,14 @@ public class MenuController {
         }
     }
 
-    public void menuListeTicket(Utilisateur utilisateur) {
+    public void menuAfficherTicket(Utilisateur utilisateur) {
         String[] actions_text = {
-                "Afficher le détail d'un ticket",
                 "Tout les Tickets", "Par Statut", "Par Catégorie",
                 "Tout vos Ticket", "Par Statut", "Par Catégorie"
         };
 
-        int[] actions_demandeur = {0, 4, 5, 6};
-        int[] actions_technicien = {0, 1, 2, 3, 4, 5, 6};
+        int[] actions_demandeur = {3, 4, 5};
+        int[] actions_technicien = {0, 1, 2, 3, 4, 5};
         int[] actions = (utilisateur.getRole() == Role.DEMANDEUR ? actions_demandeur : actions_technicien);
 
         String[] options = new String[actions.length];
@@ -202,30 +209,26 @@ public class MenuController {
             }
             switch (choix) {
                 case 1:
-                    consoleView.accueilMessage(utilisateur, "Detail Ticket", true);
-                    ticketController.displayTicketDetail(utilisateur);
-                    break;
-                case 2:
                     consoleView.accueilMessage(utilisateur, "Tout les Tickets", true);
                     ticketController.listAllTickets();
                     break;
-                case 3:
+                case 2:
                     consoleView.accueilMessage(utilisateur, "Tickets par Statut", true);
                     ticketController.listAllTicketsByStatut(utilisateur, true);
                     break;
-                case 4:
+                case 3:
                     consoleView.accueilMessage(utilisateur, "Tickets par Catégorie", true);
                     ticketController.listAllTicketsByCategorie(utilisateur, true);
                     break;
-                case 5:
+                case 4:
                     consoleView.accueilMessage(utilisateur, "Tout Vos Tickets", true);
                     ticketController.listAllTicketsByUtilisateur(utilisateur);
                     break;
-                case 6:
+                case 5:
                     consoleView.accueilMessage(utilisateur, "Vos Tickets par Statut", true);
                     ticketController.listAllTicketsByStatut(utilisateur, false);
                     break;
-                case 7:
+                case 6:
                     consoleView.accueilMessage(utilisateur, "Vos Tickets par Catégorie", true);
                     ticketController.listAllTicketsByCategorie(utilisateur, false);
                     break;
@@ -236,15 +239,15 @@ public class MenuController {
         }
     }
 
-    public void menuGererTicket(Utilisateur utilisateur) {
+    public void menuTicketSelect(Utilisateur utilisateur, Ticket ticket) {
         String[] actions_text = {
-                "Créer un nouveau ticket", "Prendre en charge un ticket",
-                "Résoudre un ticket", "Fermer un ticket résolu",
-                "Refuser un ticket résolu", "Annuler un ticket"
+                "Afficher le détail", "Prendre en charge le ticket",
+                "Résoudre le ticket", "Fermer le ticket",
+                "Refuser la résolution", "Annuler le ticket"
         };
 
         int[] actions_demandeur = {0, 3, 4, 5};
-        int[] actions_technicien = {1, 2};
+        int[] actions_technicien = {0, 1, 2};
         int[] actions = (utilisateur.getRole() == Role.DEMANDEUR ? actions_demandeur : actions_technicien);
 
         String[] options = new String[actions.length];
@@ -255,7 +258,7 @@ public class MenuController {
         boolean exit = false;
         while (!exit) {
 
-            int choix = menuView.menu(utilisateur, "Menu Gestion Ticket", options);
+            int choix = menuView.menu(utilisateur, "Ticket["+ticket.getId()+"] "+ticket.getTitre(), options);
             if (choix > 0 && choix <= actions.length) {
                 choix = actions[choix - 1] + 1;
             } else if (choix != 0) {
@@ -263,28 +266,28 @@ public class MenuController {
             }
             switch (choix) {
                 case 1:
-                    consoleView.accueilMessage(utilisateur, "Nouveau Ticket", true);
-                    ticketController.createTicket(utilisateur);
+                    consoleView.accueilMessage(utilisateur, "Detail Ticket", true);
+                    ticketController.displayTicketDetail(ticket);
                     break;
                 case 2:
-                    consoleView.accueilMessage(utilisateur, "Prendre en charge un Ticket", true);
-                    ticketController.takeTicket(utilisateur);
+                    consoleView.accueilMessage(utilisateur, "Prendre en charge Ticket", true);
+                    ticketController.takeTicket(utilisateur, ticket);
                     break;
                 case 3:
                     consoleView.accueilMessage(utilisateur, "Résoudre Ticket", true);
-                    ticketController.resoudreTicket(utilisateur);
+                    ticketController.resoudreTicket(utilisateur, ticket);
                     break;
                 case 4:
                     consoleView.accueilMessage(utilisateur, "Fermer Ticket", true);
-                    ticketController.closeTicket(utilisateur);
+                    ticketController.closeTicket(utilisateur, ticket);
                     break;
                 case 5:
                     consoleView.accueilMessage(utilisateur, "Refuser Ticket Résolu", true);
-                    ticketController.refuserTicketResolu(utilisateur);
+                    ticketController.refuserTicketResolu(utilisateur, ticket);
                     break;
                 case 6:
                     consoleView.accueilMessage(utilisateur, "Annuler Ticket", true);
-                    ticketController.cancelTicket(utilisateur);
+                    ticketController.cancelTicket(utilisateur, ticket);
                     break;
                 case 0:
                     exit = true;
