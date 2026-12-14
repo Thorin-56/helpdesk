@@ -11,11 +11,13 @@ public class ConsoleView {
         this.scan = scanner;
     }
 
+    // retoune un text
     public String questionRetourneString(String s) {
         System.out.print(s);
         return this.scan.nextLine().trim();
     }
 
+    // retoune un text avec un minimum de charactère
     public String questionRetourneString(String s, int min) {
         String value = "";
         while (value.length() < min){
@@ -31,6 +33,7 @@ public class ConsoleView {
         return value.trim();
     }
 
+    // retoune un text avec un minimum et un maximum de charactère
     public String questionRetourneString(String s, int min, int max) {
         if (min > max){
             throw new RuntimeException("min doit etre inferieur a max");
@@ -51,6 +54,7 @@ public class ConsoleView {
         return value.trim();
     }
 
+    // Retoun un entier
     public Integer questionRetourneEntier(String s) {
         while (true) {
             System.out.print(s);
@@ -66,30 +70,32 @@ public class ConsoleView {
         }
     }
 
+    // affiche un message
     public void message(String s) {
         System.out.println(s);
     }
 
 
+    // affiche un message dans un couleur
     public void message(String s, String color) {
         setColor(color);
         System.out.println(s);
         setColor("reset");
     }
 
-    public String connexion() {
-        return questionRetourneString("Saisissez vôtre email : ");
-    }
-
+    // Affiche une en tête
     public void accueilMessage(Utilisateur utilisateur, String titre, boolean showAccueilMessage) {
+        // text a afficher
         String accueil;
         if (utilisateur != null) {
             accueil = "===== Helpdesk TechNord – " + utilisateur.getIdentity() + " (" + utilisateur.getRole() + ") =====";
         } else {
             accueil = "===== Helpdesk TechNord  =====";
         }
-
+        // Affiche l'entête (avec nom + prenom + role)
         if (showAccueilMessage) System.out.println("\n" + accueil);
+
+        // affiche le titre avec la même margeur que l'entête
         int lenghtEcart = accueil.length() - titre.length();
         if (lenghtEcart <= 1) {
             System.out.println(titre);
@@ -103,6 +109,7 @@ public class ConsoleView {
         }
     }
 
+    // change la console de couleur
     public void setColor(String color) {
         String ansiColor = switch (color) {
             case "red" -> "\u001B[31m";

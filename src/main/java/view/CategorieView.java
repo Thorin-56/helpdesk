@@ -12,6 +12,7 @@ public class CategorieView {
     public CategorieView() throws SQLException {
     }
 
+    // Affiche une liste de catégorie
     public void displayCategories(List<Categorie> categories) {
         if (categories.isEmpty()) {
             consoleView.message("Aucune catégorie trouvé", "red");
@@ -24,6 +25,7 @@ public class CategorieView {
         }
     }
 
+    // Affiche une liste de catégorie sur plusdieus colonnes
     public void displayCategorieOptions(List<Categorie> categories) {
         consoleView.setColor("cyan");
         for (Categorie categorie : categories) {

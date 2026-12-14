@@ -19,13 +19,16 @@ public class TableauDeBordController {
     public TableauDeBordController() throws SQLException {
     }
 
+    // Tableu de Bord des Technicien
     public void tableauDeBordTechnicien(Utilisateur utilisateur) {
+        // récupère les tickets
         List<Categorie> categories = categorieDAO.findAll();
         List<Ticket> tousLesTickets = ticketDAO.findAll();
         List<Ticket> mesTickets = ticketDAO.findByTechnicien(utilisateur.getId());
 
         int[] mesStatuts = compterParStatut(mesTickets);
 
+        // Affiche le tableau de bord
         tableauDeBordView.tableauDeBordTechnicien(
                 utilisateur,
                 categories,
@@ -38,10 +41,13 @@ public class TableauDeBordController {
         );
     }
 
+    // Tableu de Bord des Demandeurs
     public void tableauDeBordDemandeur(Utilisateur utilisateur) {
+        // récupère les tickets
         List<Categorie> categories = categorieDAO.findAll();
         List<Ticket> mesTickets = ticketDAO.findByDemandeur(utilisateur.getId());
 
+        // Affiche le tableau de bord
         tableauDeBordView.tableauDeBordDemandeur(
                 utilisateur,
                 categories,
@@ -51,6 +57,7 @@ public class TableauDeBordController {
         );
     }
 
+    // Affiche le bon tableau de bord selon le role
     public void tableauDeBord(Utilisateur utilisateur) {
         if (utilisateur.getRole() == Role.DEMANDEUR) {
             tableauDeBordDemandeur(utilisateur);
@@ -59,6 +66,7 @@ public class TableauDeBordController {
         }
     }
 
+    // Statistique du nombre de ticket par statut
     private int[] compterParStatut(List<Ticket> tickets) {
         int[] total = new int[5];
         for (Ticket ticket : tickets) {
@@ -71,6 +79,7 @@ public class TableauDeBordController {
         return total;
     }
 
+    // Statistique du nombre de ticket par catégorie
     private int[] compterParCategorie(List<Ticket> tickets, List<Categorie> categories) {
         int[] total = new int[categories.size()];
         for (Ticket ticket : tickets) {
@@ -83,6 +92,7 @@ public class TableauDeBordController {
         return total;
     }
 
+    // Temps moyen de résolution des tickets
     private long tempsMoyen(List<Ticket> tickets) {
         long somme = 0;
         int nombre = 0;

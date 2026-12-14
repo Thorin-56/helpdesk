@@ -15,6 +15,7 @@ public class TableauDeBordView {
     public TableauDeBordView() throws SQLException {
     }
 
+    // Affiche le tableau de bord des technicien
     public void tableauDeBordTechnicien(Utilisateur utilisateur, List<Categorie> categories, int[] globalTicketsStatut, int[] nbrGlobalTicketParCategorie, long globalTempsMoyenDeResolution, int[] ticketsStatut, int[] nbrTicketParCategorie, long tempsMoyenDeResolution) {
         System.out.println();
         consoleView.setColor("blue");
@@ -59,6 +60,7 @@ public class TableauDeBordView {
         consoleView.setColor("reset");
     }
 
+    // Affiche le tableau de bord des Demandeur
     public void tableauDeBordDemandeur(Utilisateur utilisateur, List<Categorie> categories, int[] ticketsStatut, int[] nbrTicketParCategorie, long tempsMoyenDeResolution) {
 
         System.out.println();

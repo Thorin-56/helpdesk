@@ -15,7 +15,7 @@ public class TicketView {
     public TicketView() throws SQLException {
         this.consoleView = ConsoleFactory.getInstance();
     }
-
+    // Demande les champs pour l'ajout d'un ticket
     public String[] addTicket(String titre, String description, String categorie, String priorite) {
         consoleView.message("[Laissez tout vide pour annuler]");
         String new_titre = consoleView.questionRetourneString("Titre du ticket [" + titre + "]: ");
@@ -31,6 +31,7 @@ public class TicketView {
         return new String[]{titre, description, categorie, priorite};
     }
 
+    // Affiche une liste de tickets
     public void displayTickets(List<Ticket> tickets) {
         if (tickets.isEmpty()) {
             consoleView.message("Aucun tickets trouvé", "red");
@@ -43,6 +44,7 @@ public class TicketView {
         }
     }
 
+    // Affiche les détail d'un ticket
     public void displayTicketDetails(Utilisateur utilisateur, Ticket ticket, List<Historique> historiques) {
         consoleView.setColor("cyan");
         System.out.printf(
@@ -67,6 +69,7 @@ public class TicketView {
         consoleView.setColor("reset");
     }
 
+    // affiche les tickets sur plusieurs colonnes
     public void displayTicketsOptions(List<Ticket> tickets) {
         consoleView.setColor("cyan");
         int lenght = 0;

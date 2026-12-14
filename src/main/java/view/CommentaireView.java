@@ -14,6 +14,7 @@ public class CommentaireView {
     public CommentaireView() throws SQLException {
     }
 
+    // Affiche Les commentaire
     public void displayTicketCommentaire(Utilisateur utilisateur, List<Commentaire> commentaires) {
 
         consoleView.setColor("cyan");

@@ -19,6 +19,8 @@ public class UtilisateurController {
     public UtilisateurController() throws SQLException {
     }
 
+
+    // Procédure de Connexion
     public Utilisateur connexion() {
 
         String email;
@@ -26,7 +28,7 @@ public class UtilisateurController {
 
         // Demander l'email
         while (utilisateur == null || utilisateur.getActif() == 0) {
-            email = consoleView.connexion();
+            email = consoleView.questionRetourneString("Saisissez vôtre email : ");
             utilisateur = utilisateurDao.findByEmail(email);
 
             if (utilisateur != null && utilisateur.getActif() == 0) {
@@ -61,6 +63,7 @@ public class UtilisateurController {
         return utilisateur;
     }
 
+    // Procédure d'inscription
     public Utilisateur inscription() {
         String nom = "";
         String prenom = "";
@@ -80,6 +83,7 @@ public class UtilisateurController {
         boolean valide = false;
 
         while (!valide) {
+            // demande les champs
             new_nom = consoleView.questionRetourneString("Votre nom [" + nom + "] : ", 5);
             new_prenom = consoleView.questionRetourneString("Votre prenom [" + prenom + "] : ", 5);
             new_email = consoleView.questionRetourneString("Votre email [" + email + "] : ", 5);
@@ -87,11 +91,13 @@ public class UtilisateurController {
             password = consoleView.questionRetourneString("Votre mot de passe : ", 5);
             password_confirm = consoleView.questionRetourneString("Confirmez votre mot de passe : ", 5);
 
+            // garde les champs prédant si le new_champs est vide
             nom = new_nom.isEmpty() ? nom : new_nom;
             prenom = new_prenom.isEmpty() ? prenom : new_prenom;
             email = new_email.isEmpty() ? email : new_email;
             role = new_role.isEmpty() ? role : new_role;
 
+            // Demande a annulé l'inscrption si un champ est manquant
             if (nom.isEmpty() || prenom.isEmpty() || email.isEmpty() || role.isEmpty() || password.isEmpty()) {
                 String exit = consoleView.questionRetourneString("Voulez vous annuler l'inscription (y/n)[y] : ");
                 if (exit.equals("y") || exit.isEmpty()) {
@@ -150,6 +156,7 @@ public class UtilisateurController {
             valide = !nom.isEmpty() && !prenom.isEmpty() && email_valide && role_valide && password_valide;
 
         }
+
 
         boolean userCree = utilisateurDao.add(new Utilisateur(nom, prenom, email, Crypt.crypt(password), Role.valueOf(role), 1));
         if (userCree) {
@@ -211,7 +218,7 @@ public class UtilisateurController {
                 email_valide = true;
             }
 
-            // vérifie le mot de passe
+            // vérifie le nouveau mot de passe
             password_valide = false;
             if (!password.isEmpty()) {
                 if (password_confirm.isEmpty()) {
@@ -225,6 +232,7 @@ public class UtilisateurController {
                 password_valide = true;
             }
 
+            // vérifie le mot de passe actuelle
             password_old_valide = utilisateur.verifyPassword(password_old);
             if (!password_old_valide){
                 consoleView.message("Mot de passe Incorrecte", "yellow");
@@ -234,6 +242,7 @@ public class UtilisateurController {
 
         }
 
+        // Modifie l'utilisateur
         utilisateur.setNom(nom);
         utilisateur.setPrenom(prenom);
         utilisateur.setEmail(email);
@@ -248,6 +257,7 @@ public class UtilisateurController {
         }
     }
 
+    // Supprimer un compte
     public boolean supprimerCompte(Utilisateur utilisateur){
         String value = consoleView.questionRetourneString("Taper \"SUPPRIMER\" pour valider : ");
         if (value.equals("SUPPRIMER")){

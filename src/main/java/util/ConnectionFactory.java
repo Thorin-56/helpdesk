@@ -13,6 +13,7 @@ public class ConnectionFactory {
     private static final String PASSWORD=env.get("DB_PASSWORD");
     private static Connection instance;
 
+    // retourne la connection sql
     public static synchronized Connection getInstance() throws SQLException {
         if(instance==null || instance.isClosed()){
             instance=DriverManager.getConnection(URL,USER,PASSWORD);
@@ -20,6 +21,7 @@ public class ConnectionFactory {
         return instance;
     }
 
+    // ferme la connection sql
     public static synchronized void fermer(){
         if(instance !=null){
             try {

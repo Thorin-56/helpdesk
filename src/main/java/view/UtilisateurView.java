@@ -11,6 +11,7 @@ public class UtilisateurView {
     public UtilisateurView() throws SQLException {
     }
 
+    // Affiche le profil utilisateur
     public void displayProfil(Utilisateur utilisateur){
         consoleView.setColor("cyan");
         System.out.printf(
